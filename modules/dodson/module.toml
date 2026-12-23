@@ -1,0 +1,145 @@
+# Build configuration for the Dodson Greek-English Lexicon.
+# Built by: python3 -m swordtools.build dodson   (see the repository README)
+
+[module]
+name = "Dodson"
+conf_file = "dodson.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/dodson/dodson"
+tei = "dodson.tei.xml"
+
+# The conf fields after ModDrv/DataPath (which come from [module]), in order.
+# A list value repeats the key.
+[conf]
+Description = "Dodson Greek-English Lexicon"
+Abbreviation = "Dodson"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+Feature = ["GreekDef"]
+Version = "1.0.2"
+"History_1.0.0" = "First release (2026-09-30): headwords and brief and full definitions from the biblicalhumanities edition, parts of speech from CrossWire's Dodson 1.0 spelled out, Goodrick-Kohlenberger numbers as extra keys."
+"History_1.0.1" = "A Goodrick-Kohlenberger number shared by several Strong's numbers leads to its dictionary word (module.toml's [gk_owner]), no longer to the lowest Strong's number."
+"History_1.0.2" = "Each entry is stored under its Strong's number as five digits (02206, as CrossWire's Strong's lexicons key theirs), and its other keys link there, so JSword front ends such as AndBible find it however the number is spelled (before, AndBible found no entry by Strong's number). In SWORD 1.9 front ends a linked key (such as G2206 or GK2418) shows its link text instead of the entry."
+MinimumVersion = "1.5.11"
+LCSH = "Bible--Dictionaries--Greek."
+DistributionLicense = "Public Domain"
+TextSource = "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon"
+About = """
+Dodson Greek-English Lexicon, compiled by John Jeffrey Dodson from public-domain sources (Abbott-Smith 1922, Berry 1897, Souter 1917, Strong 1890) and released by him into the public domain.
+
+This edition merges the biblicalhumanities edition of the lexicon (Greek headwords, brief and full definitions, Goodrick-Kohlenberger numbers; github.com/biblicalhumanities/Dodson-Greek-Lexicon) with the parts of speech of CrossWire's Dodson module (added by Ulrik Sandborg-Petersen), spelled out. Each entry gives the headword, part of speech, a short gloss and, where it says more than the gloss, the full definition. Entries are keyed by Strong's number; a Goodrick-Kohlenberger number (GK plus the number) leads to the same entry. The number also works as five digits (02206), the form CrossWire's Strong's lexicons use; the entry is stored there, and its other keys are links to it, which SWORD 1.9 front ends show as link text rather than following (JSword front ends such as AndBible follow them).
+
+Built by the Bible Study Time project (study-app-data).
+"""
+
+# The pinned inputs, in sources/. The build checks each file's sha256.
+[[sources]]
+file = "dodson.xml"
+url = "https://raw.githubusercontent.com/biblicalhumanities/Dodson-Greek-Lexicon/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/dodson.xml"
+sha256 = "39c6cb8053ef0adeffac7bbec1d1bc4f96c69424f8e6668f19b4244d3f234639"
+
+[[sources]]
+file = "dodson.csv"
+url = "https://raw.githubusercontent.com/biblicalhumanities/Dodson-Greek-Lexicon/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/dodson.csv"
+sha256 = "46951bf82c40ed35caa8557db190a828b744e305e9619d9451ea5690a90d7101"
+
+[[sources]]
+file = "README-ulrikp.txt"
+url = "https://raw.githubusercontent.com/biblicalhumanities/Dodson-Greek-Lexicon/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/README-ulrikp.txt"
+sha256 = "2eea57fcefa555081d2834cdef44af5a1d000d90eb9ba0d58f4e1fe99c305d2c"
+
+[[sources]]
+file = "crosswire-Dodson.zip"
+url = "https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Dodson.zip"
+sha256 = "218fed10955634b4252854478079c5e37d96724452cc9ca1639f5424a39becfe"
+
+# CrossWire's part-of-speech labels, spelled out (from README-ulrikp.txt's
+# abbreviation list). A combined label ("n.f. & n.m.") is spelled part by
+# part. A label missing here stops the build.
+[part_of_speech]
+"v." = "verb"
+"n.m." = "masculine noun"
+"n.f." = "feminine noun"
+"n.n." = "neuter noun"
+"n.indcl." = "indeclinable noun"
+"Prop.n." = "proper noun"
+"letter" = "letter"
+"Adj" = "adjective"
+"Adj." = "adjective"
+"Adv" = "adverb"
+"Adv." = "adverb"
+"Comp.adv." = "comparative adverb"
+"(Comp.)adv." = "adverb (comparative)"
+"Sup.adv." = "superlative adverb"
+"Irg.adv." = "interrogative adverb"
+"Corr.adv." = "correlative adverb"
+"Neg.adv." = "negative adverb"
+"Indec.num." = "indeclinable numeral"
+"Article" = "definite article"
+"Cj." = "conjunction"
+"Neg.cj." = "negative conjunction"
+"Cond." = "conditional particle"
+"Disj.prt." = "disjunctive particle"
+"Irg.prt." = "interrogative particle"
+"Neg.prt." = "negative particle"
+"Ij." = "interjection"
+"Prep." = "preposition"
+"Pers.pr." = "personal pronoun"
+"Dem.pr." = "demonstrative pronoun"
+"Rel.pr." = "relative pronoun"
+"Refl.pr." = "reflexive pronoun"
+"Recip.pr." = "reciprocal pronoun"
+"Poss.pr." = "possessive pronoun"
+"Indef.pr." = "indefinite pronoun"
+"Irg.pr." = "interrogative pronoun"
+"Corr.pr." = "correlative pronoun"
+"Corr./Irg.pr." = "correlative or interrogative pronoun"
+"Aram." = "Aramaic word"
+"Hebr." = "Hebrew word"
+"Heb." = "Hebrew word"
+
+# A Goodrick-Kohlenberger number that dodson.csv gives to several Strong's
+# numbers: the Strong's number whose entry is the dictionary word G-K
+# counts under that number (Strong's often numbers a word's middle voice,
+# comparative, adverb or suppletive aorist separately; G-K doesn't). G-K
+# numbers run in alphabetical order, so each choice is the headword that
+# sorts between its unshared neighbours. Every shared number must be
+# listed; the build stops otherwise.
+[gk_owner]
+"0165" = "0159"  # αἴτιος, not αἴτιον (0158)
+"0515" = "0483"  # ἀντιλέγω, not ἀντεῖπον (0471)
+"0584" = "0550"  # ἀπεῖπον; 0561 ἀπέναντι's 0584 is a csv error
+"0600" = "0568"  # ἀπέχω, not ἀπέχομαι (0567)
+"0721" = "0681"  # ἅπτω, not ἅπτομαι (0680)
+"0806" = "0757"  # ἄρχω, not ἄρχομαι (0756)
+"0898" = "0845"  # αὐτόπτης; 0847 αὐτοῦ's 0898 is a csv error
+"1145" = "1065"  # γε, not εἴγε (1489) or εἰ δὲ μήγε (1490)
+"1254" = "1161"  # δέ, not εἰ δὲ μήγε (1490)
+"1281" = "1182"  # δέκατος, not δεκάτη (1181)
+"1623" = "1487"  # εἰ, not εἴγε (1489) or εἰ δὲ μήγε (1490)
+"1757" = "1619"  # ἐκτενῶς, not ἐκτενέστερον (1617)
+"1788" = "1646"  # ἐλάχιστος, not ἐλαχιστότερος (1647)
+"2266" = "2068"  # ἐσθίω, not φάγω (5315)
+"2452" = "2234"  # ἡδέως, not ἥδιστα (2236)
+"2819" = "2570"  # καλός, not κάλλιον (2566)
+"3306" = "3004"  # λέγω, not ἐρεῶ (2046)
+"3370" = "3062"  # λοιπός, not λοιπόν (3063) or λοιποῦ (3064)
+"3505" = "3187"  # μείζων, not μεῖζον (3185)
+"3506" = "3189"  # μέλας, not μέλαν (3188)
+"3590" = "3361"  # μή, not εἰ δὲ μήγε (1490)
+"3625" = "3398"  # μικρός, not μικρόν (3397)
+"4015" = "3748"  # ὅστις, not ὅτου (3755)
+"4498" = "4183"  # πολύς, not πλεῖστος (4118) or πλείων (4119)
+"4505" = "4190"  # πονηρός, not πονηρότερα (4191)
+"4597" = "4302"  # προεῖπον, the aorist of προλέγω; not προέπω (4277), Strong's entry for the aorist forms, or προερέω (4280)
+"4625" = "4302"  # προλέγω, not προέπω (4277) or προερέω (4280)
+"4632" = "4308"  # προοράω, not προείδω (4275), Strong's entry for its aorist
+"4728" = "4387"  # πρότερος, not πρότερον (4386)
+"5080" = "4705"  # σπουδαῖος, not σπουδαιότερον (4706)
+"5081" = "4709"  # σπουδαίως, not σπουδαιοτέρως (4708)
+"5441" = "5030"  # ταχέως, not τάχιον (5032) or τάχιστα (5033)
+"5444" = "5036"  # ταχύς, not ταχύ (5035)
+"5639" = "5225"  # ὑπάρχω, not ὑπάρχοντα (5224)
+"5731" = "5306"  # ὕστερος, not ὕστερον (5305)
