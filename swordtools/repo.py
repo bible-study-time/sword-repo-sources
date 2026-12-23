@@ -18,9 +18,11 @@ from pathlib import Path
 FIXED_ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
 
-# A .zdt (compressed already) this large is stored as it is, so a reader can
-# take one entry's block straight from the zip instead of unpacking it all.
-STORED_ZDT_BYTES = 8_000_000
+# Compressed data (a dictionary's .zdt, a Bible's .czz) this large is stored as
+# it is, so a reader can take one block straight from the zip instead of
+# unpacking it all.
+STORED_BYTES = 8_000_000
+STORED_SUFFIXES = (".zdt", ".czz", ".bzz")
 
 
 def module_zip(files):
@@ -29,7 +31,7 @@ def module_zip(files):
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in sorted(files):
             info = zipfile.ZipInfo(name, FIXED_ZIP_TIME)
-            info.compress_type = zipfile.ZIP_STORED if name.endswith(".zdt") and len(files[name]) >= STORED_ZDT_BYTES else zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED if name.endswith(STORED_SUFFIXES) and len(files[name]) >= STORED_BYTES else zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, files[name])
     return buf.getvalue()

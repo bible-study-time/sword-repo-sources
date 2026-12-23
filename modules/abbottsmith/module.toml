@@ -1,0 +1,309 @@
+# Build configuration for Abbott-Smith's lexicon, STEPBible's edition.
+# Built by: python3 -m swordtools.build abbottsmith   (see the repository README)
+
+one_chapter_books = ["2John", "3John", "Jude"]
+
+[module]
+name = "AbbottSmithSTEP"
+conf_file = "abbottsmithstep.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/abbottsmithstep/abbottsmithstep"
+tei = "abbottsmith.tei.xml"
+# Offered from the public repository only (publish.toml), not in repo/.
+in_repo = false
+
+[conf]
+Description = "Abbott-Smith's Manual Greek Lexicon of the New Testament, STEPBible edition"
+Abbreviation = "Abbott-Smith"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+Feature = ["GreekDef"]
+Version = "1.0.0"
+"History_1.0.0" = "First release: STEPBible's brief Greek lexicon (TBESG) with its glosses, senses, references and extended Strong's numbers marked."
+MinimumVersion = "1.5.11"
+LCSH = "Bible--Dictionaries--Greek."
+DistributionLicense = "Creative Commons: BY-SA 4.0"
+TextSource = "https://STEPBible.github.io/STEPBible-Data"
+About = """
+Greek words of the New Testament and the Septuagint, by Strong's number: G. Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922), in the edition Tyndale House, Cambridge, made for STEPBible.org (TBESG, Translators Brief lexicon of Extended Strongs for Greek). Where Abbott-Smith has no entry the article is from the Middle Liddell (An Intermediate Greek-English Lexicon, 1889) as edited by STEPBible, or by STEPBible's own scholars; each article names the first two. STEPBible's extended numbers (G2424G) tell apart people, places and meanings that share a Strong's number.
+
+Data created by Tyndale House, Cambridge, and STEPBible.org, CC BY 4.0: https://STEPBible.github.io/STEPBible-Data. The Middle Liddell text is the Perseus Digital Library's (http://www.perseus.tufts.edu/), CC BY-SA. Which words of Abbott-Smith's articles are glosses is taken from the public-domain edition at https://github.com/translatable-exegetical-tools/Abbott-Smith.
+
+Changes made to STEPBible's data: glosses, senses, parts of speech, relations and references are marked and written out, one link to each verse; articles repeated for several extended numbers are given once; misprints in references, sense labels and authors' names are corrected. The full list is in the module's MODULE.md. Not an official edition of Tyndale House or STEPBible.
+
+Built by the Bible Study Time project (study-app-data).
+"""
+
+# Fetched, never committed: STEPBible asks that its data file not be posted
+# elsewhere, and the TEI is too large. The build checks each sha256.
+[[sources]]
+file = "TBESG.txt"
+url = "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt"
+sha256 = "734a5b64a1152f67604bf09d32f15c0ba537151961752fcf168087b41b4d93ea"
+fetch = true
+
+[[sources]]
+file = "abbott-smith.tei.xml"
+url = "https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/8c00cb244761aa23659421a8cbbbf7a3b27b7d59/abbott-smith.tei.xml"
+sha256 = "99821bee411626b4aa3e674040297b54b267eff86cb4f9b7ef69a8bdb18b6f90"
+fetch = true
+
+# STEPBible's book codes -> OSIS books. A code missing here stops the build.
+[books]
+Gen = "Gen"
+Exo = "Exod"
+Lev = "Lev"
+Num = "Num"
+Deu = "Deut"
+Jos = "Josh"
+Jdg = "Judg"
+Rut = "Ruth"
+1Sa = "1Sam"
+2Sa = "2Sam"
+1Ki = "1Kgs"
+2Ki = "2Kgs"
+1Ch = "1Chr"
+2Ch = "2Chr"
+Ezr = "Ezra"
+Neh = "Neh"
+Est = "Esth"
+Job = "Job"
+Psa = "Ps"
+Pro = "Prov"
+Ecc = "Eccl"
+Sng = "Song"
+Isa = "Isa"
+Jer = "Jer"
+Lam = "Lam"
+Ezk = "Ezek"
+Dan = "Dan"
+Hos = "Hos"
+Jol = "Joel"
+Amo = "Amos"
+Jon = "Jonah"
+Mic = "Mic"
+Nam = "Nah"
+Hab = "Hab"
+Zep = "Zeph"
+Hag = "Hag"
+Zec = "Zech"
+Mal = "Mal"
+Tob = "Tob"
+Jdt = "Jdt"
+Wis = "Wis"
+Sir = "Sir"
+Bar = "Bar"
+Sus = "Sus"
+Bel = "Bel"
+Man = "PrMan"
+1Es = "1Esd"
+2Es = "2Esd"
+1Ma = "1Macc"
+1Mac = "1Macc"
+2Ma = "2Macc"
+2Mac = "2Macc"
+3Ma = "3Macc"
+3Mac = "3Macc"
+4Ma = "4Macc"
+4Mac = "4Macc"
+Pss = "PssSol"
+PSS = "PssSol"
+Mat = "Matt"
+Matt = "Matt"
+Mrk = "Mark"
+Mark = "Mark"
+Luk = "Luke"
+Luke = "Luke"
+Jhn = "John"
+John = "John"
+Act = "Acts"
+Acts = "Acts"
+Rom = "Rom"
+1Co = "1Cor"
+1Cor = "1Cor"
+2Co = "2Cor"
+Gal = "Gal"
+Eph = "Eph"
+Php = "Phil"
+Phil = "Phil"
+Col = "Col"
+1Th = "1Thess"
+2Th = "2Thess"
+1Ti = "1Tim"
+1Tim = "1Tim"
+2Ti = "2Tim"
+Tit = "Titus"
+Heb = "Heb"
+Jas = "Jas"
+1Pe = "1Pet"
+1Pet = "1Pet"
+2Pe = "2Pet"
+1Jn = "1John"
+1Jo = "1John"
+2Jn = "2John"
+3Jn = "3John"
+Jude = "Jude"
+Rev = "Rev"
+
+# The Septuagint's 3rd and 4th Kingdoms, whose chapters and verses differ in
+# places from 1 and 2 Kings: marked as Septuagint references, not linked.
+# (STEPBible has already turned most of them into 1Ki and 2Ki.)
+[septuagint_books]
+3Ki = "3Kgdms"
+4Ki = "4Kgdms"
+
+# How one extended number is tied to another (column dStrong), in words.
+[relations]
+"the Greek of" = "the Greek of"
+"a Form of" = "a form of"
+"a Spelling of" = "a spelling of"
+"a Meaning of" = "a meaning of"
+"a Name of" = "a name of"
+"a Group member of" = "a member of the group"
+"a Part of" = "a part of"
+"a Combination of" = "a combination of"
+
+# Slips in the text, corrected wherever they occur.
+[text]
+"—; " = "—"
+"—;" = "—"
+"Herdotus" = "Herodotus"
+"Aeschulus" = "Aeschylus"
+"Palantina" = "Palatina"
+"Sapho" = "Sappho"
+
+# Column Morph, in words; its code stays in the pos element's norm. A code
+# missing here stops the build.
+[part_of_speech]
+"G:V" = "verb"
+"G:N-F" = "feminine noun"
+"G:A" = "adjective"
+"G:N-M" = "masculine noun"
+"G:N-N" = "neuter noun"
+"N:N-M-P" = "masculine proper noun, a person"
+"G:ADV" = "adverb"
+"N:N" = "proper noun"
+"N:N-F-L" = "feminine proper noun, a place"
+"N:N--L" = "proper noun, a place"
+"G:PREP" = "preposition"
+"G:N" = "noun"
+"G:N-PRI" = "indeclinable proper noun"
+"N:N-F-P" = "feminine proper noun, a person"
+"G:CONJ" = "conjunction"
+"N:N--T" = "proper noun, a title"
+"N:N--LG" = "proper noun, a people named from a place"
+"G:N-LI" = "letter of the alphabet"
+"G:A-NUI" = "indeclinable numeral"
+"G:PRT" = "particle"
+"G:D" = "demonstrative pronoun"
+"G:COND" = "conditional particle"
+"G:INJ" = "interjection"
+"N:N-M-L" = "masculine proper noun, a place"
+"G:P-1" = "personal pronoun, first person"
+"G:N-M/F" = "masculine or feminine noun"
+"G:A / G:ADV" = "adjective or adverb"
+"G:ADV-C" = "comparative adverb"
+"G:PRT-N" = "negative particle"
+"G:A--C" = "comparative adjective"
+"G:ADV-N" = "negative adverb"
+"N:A--LG" = "proper adjective, a people named from a place"
+"G:P-2" = "personal pronoun, second person"
+"G:ADV-T" = "adverb"
+"N:N--PG" = "proper noun, a people named from a person"
+"A:N" = "Aramaic noun"
+"N:N-M-T" = "masculine proper noun, a title"
+"G:N-M/N" = "masculine or neuter noun"
+"G:PRT-N+G:CONJ" = "negative particle and conjunction"
+"G:PRT-I" = "interrogative particle"
+"N:N-F-LG" = "feminine proper noun, a people named from a place"
+"H:N" = "Hebrew noun"
+"G:R" = "relative pronoun"
+"H:INJ" = "Hebrew interjection"
+"G:ADV / G:A" = "adverb or adjective"
+"G:A--S" = "superlative adjective"
+"A:V" = "Aramaic verb"
+"G:Q" = "correlative or interrogative pronoun"
+"G:K" = "correlative pronoun"
+"G:I" = "interrogative pronoun"
+"G:F-3" = "reflexive pronoun, third person"
+"G:COND + G:PRT-N" = "conditional particle and negative particle"
+"G:S-1" = "possessive pronoun, first person"
+"G:ADV-I" = "interrogative adverb"
+"N:A--PG" = "proper adjective, a people named from a person"
+"G:ADV-S" = "superlative adverb"
+"G:PRT-N + G:PRT-N" = "two negative particles"
+"G:A/ G:ADV" = "adjective or adverb"
+"G:C-" = "reciprocal pronoun"
+"G:A-M" = "masculine adjective"
+"N:N-M-LG" = "masculine proper noun, a people named from a place"
+"G:P" = "personal pronoun"
+"G:PREP / G:A" = "preposition or adjective"
+"G:COND + G:PRT-N + G:CONJ" = "conditional particle, negative particle and conjunction"
+"G:F-1" = "reflexive pronoun, first person"
+"G:CONJ+G:P-1" = "conjunction and personal pronoun, first person"
+"N:A--L" = "proper adjective, a place"
+"A:PRT-I" = "Aramaic interrogative particle"
+"A:V + A:N" = "Aramaic verb and noun"
+"G:T" = "definite article"
+"G:CONJ-N" = "negative conjunction"
+"G:T + G:V + G:CONJ + G:T + G:V + G:CONJ + G:T + G:V" = "phrase"
+"G:N-F / G:V" = "feminine noun or verb"
+"G:N-F / G:A-F" = "feminine noun or adjective"
+"N:A" = "proper adjective"
+"G:F-2" = "reflexive pronoun, second person"
+"G:S-2" = "possessive pronoun, second person"
+"G:X" = "indefinite pronoun"
+"G:" = ""
+"N:A-F" = "feminine proper adjective"
+"G:PRT-N+G:CONJ + G:PRT-N" = "negative particle, conjunction and negative particle"
+
+# Articles whose reference markup is broken: `was` must occur exactly once.
+[[fixes]]
+strong = "G0025"
+was = "<ref='2Ti.4.8, 10'>II <ref='Tim.4.8'>Tim 4:8</ref>, 10</ref>"
+now = "<ref='2Ti.4.8, 10'>2Ti.4:8, 10</ref>"
+why = "a reference opened inside another"
+
+[[fixes]]
+strong = "G0455"
+was = "11:37</ref>ff</ref>"
+now = "11:37ff</ref>"
+why = "closed twice"
+
+[[fixes]]
+strong = "G1181"
+was = "'Heb.7.2, 4; 8, 9'>Heb.7:2, 4; 8, 9<"
+now = "'Heb.7.2, 4, 8, 9'>Heb.7:2, 4, 8, 9<"
+why = "verses 8 and 9 of the same chapter"
+
+[[fixes]]
+strong = "G1189"
+was = "'Luk.5.12; 8.28; 38'>Luk.5:12; 8:28; 38<"
+now = "'Luk.5.12; 8.28, 38'>Luk.5:12; 8:28, 38<"
+why = "verse 38 of the same chapter"
+
+[[fixes]]
+strong = "G2476"
+was = "<ref='Eph.6.11'>Eph.6:11</ref>, <ref='Eph.6.13'>13</ref> 14"
+now = "<ref='Eph.6.11, 13, 14'>Eph.6:11, 13, 14</ref>"
+why = "verse 14 left outside"
+
+[[fixes]]
+strong = "G3873"
+was = "<ref='Bel.1.14, 2,3'>Dan LXX <ref='Bel.1.14'>Bel 1:14</ref>, 2,3</ref> Mac.5*"
+now = "<ref='Bel.1.14'>Dan LXX Bel 1:14</ref>, 2, 3 Mac.5*"
+why = "2 and 3 Maccabees taken for verses"
+
+[[fixes]]
+strong = "G4413"
+was = "<ref='Jhn.8:7; 20:4, 8'>Jhn.8:[<ref='7].20.4'>7] 20:4</ref>, 8</ref>"
+now = "<ref='Jhn.8.7; 20.4, 8'>Jhn.8:[7], 20:4, 8</ref>"
+why = "a reference opened inside another"
+
+[[fixes]]
+strong = "G5525"
+was = "'Luk.15.26.'"
+now = "'Luk.15.25.'"
+why = "the dancing is in verse 25, as the text says"

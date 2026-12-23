@@ -1,0 +1,788 @@
+# Build configuration for Strong's Hebrew dictionary.
+# Built by: python3 -m swordtools.build strongshebrew   (see the repository README)
+
+# KJV renderings whose "part" ("fifth part") was taken for an abbreviation and
+# written out as "participle".
+part_not_participle = ["02567", "02569", "02673", "05490", "06418", "06447", "06596", "06626", "07098", "07099", "07255", "08341"]
+
+[module]
+name = "StrongsHebrew"
+conf_file = "strongshebrew.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/strongshebrew/strongshebrew"
+tei = "strongshebrew.tei.xml"
+# Offered from the public repository only (publish.toml), not in repo/.
+in_repo = false
+
+[conf]
+Description = "Strong's Hebrew Dictionary"
+Abbreviation = "StrongH"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+Feature = ["HebrewDef"]
+Version = "3.1.0"
+"History_3.1.0" = "First release of this edition (numbered after CrossWire's StrongsHebrew 3.0): from the Open Scriptures Hebrew Bible Project's corrected text, every Hebrew word in Hebrew script; meaning, derivation and KJV renderings marked apart, about 500 lost + signs of the renderings put back, Bible references linked, uneven brackets and misprints put right."
+MinimumVersion = "1.5.11"
+LCSH = "Hebrew language--Dictionaries--English."
+DistributionLicense = "Creative Commons: BY 4.0"
+TextSource = "https://github.com/openscriptures/HebrewLexicon"
+About = """
+A Concise Dictionary of the Words in the Hebrew Bible, by James Strong (1890): every Hebrew and Aramaic word of the Old Testament by its Strong's number, with its transliteration and pronunciation, its meaning, its derivation and the words the King James Version translates it with.
+
+Signs in the KJV renderings, as Strong explains them: × (multiplication) marks a rendering that results from an idiom peculiar to the Hebrew; + (addition) marks a rendering in which one or more Hebrew words are joined with this one; brackets hold words or syllables that some of the renderings add.
+
+The text of Strong's dictionary is in the public domain. The electronic files are by the Open Scriptures Hebrew Bible Project (https://github.com/openscriptures/HebrewLexicon), licensed under the Creative Commons Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/). Changes made here: the parts of an entry marked, about 500 lost + signs put back, Bible references linked, the editors' notes left out, uneven brackets and misprints corrected.
+
+Built by the Bible Study Time project (study-app-data).
+"""
+
+# Fetched, not committed: the committed TEI is the same text.
+[[sources]]
+file = "HebrewStrong.xml"
+url = "https://raw.githubusercontent.com/openscriptures/HebrewLexicon/21c9add13bc727d3a951361778e97e3ff7afd1ce/HebrewStrong.xml"
+sha256 = "a628f4f89f8bdaf2483fd3faf1abc8653cc6717758dfc9f24beb7571d9bdd0c4"
+fetch = true
+
+# Verses the source numbers as the Hebrew text does, where the King James
+# Version has another number: the link's target.
+[hebrew_verse_numbers]
+"Joel 4:19" = "Joel.3.19"
+"Hosea 14:1" = "Hos.13.16"
+"Daniel 4:32" = "Dan.4.35"
+
+# Numbers in the text that are neither a link nor a Bible reference.
+[plain_numbers]
+"00143" = ["12"]  # the 12th month
+"03566" = ["2"]  # "Ezra 1:1 (last time),2"
+"03654" = ["13", "14"]  # verses of Exodus 8 in the Hebrew text
+"03691" = ["9"]  # the 9th month
+"04915" = ["1", "2"]  # two words under one number
+
+# Signs the source has at the end of the KJV renderings and nowhere else: the
+# letter that heads the next section of Strong's book, and slips of the key.
+[stray_endings]
+"00871" = "b"
+"01667" = "d"
+"01886" = "h"
+"02060" = "z"
+"02867" = "f"
+"02967" = "y"
+"03244" = "s"
+"03338" = "ql"
+"03807" = "l"
+"04993" = "n"
+"05428" = "s"
+"06283" = "p"
+"06626" = "x"
+"08371" = "t"
+
+# Words of these entries whose hyphen was lost at a line end, as the older
+# e-text (openscriptures/strongs, strongshebrew.dat) still has them.
+[hyphens]
+"00063" = "Abel-shittim"
+"00137" = "Adoni-bezek"
+"00358" = "beth-hanan"
+"00369" = "non-entity"
+"00381" = "Ish-chail"
+"00415" = "El-elohe"
+"00634" = "Esar-chaddon"
+"00646" = "high-priest"
+"00699" = "dove-cot"
+"01011" = "Beth-birei"
+"01024" = "Beth-marcaboth"
+"01035" = "Beth-lehem"
+"01041" = "Beth-az"
+"01047" = "Beth-peor"
+"01130" = "Ben-hadad"
+"01582" = "camel-driver"
+"01664" = "wine-press"
+"03074" = "Jehovah-shammah"
+"03086" = "Jehovah-pleased"
+"03135" = "Jehovah-hastened"
+"03244" = "night-heron"
+"03429" = "Josheb-bash"
+"03565" = "Chor-ashan"
+"03671" = "bed-clothing"
+"03712" = "palm-tree"
+"03726" = "Chefar-haamonai"
+"03810" = "Lo-debar"
+"04036" = "Magor-missabib"
+"04372" = "weather-boarding"
+"04697" = "shin-piece"
+"04802" = "stew-pan"
+"04841" = "unguent-kettle"
+"05419" = "Nathan-melech"
+"05524" = "Succoth-benoth"
+"05692" = "ash-cake"
+"05885" = "En-shemesh"
+"05898" = "Ir-ham"
+"05904" = "Ir-nahash"
+"05905" = "Ir-shemesh"
+"05941" = "high-priest"
+"05963" = "Almon-dilathaim"
+"06278" = "Ittah-kazin"
+"06355" = "Pahath-moab"
+"06549" = "Pharaoh-nechoh"
+"06560" = "Perez-uzza"
+"06947" = "Kadesh-barnea"
+"07025" = "Kir-haresh"
+"07154" = "Kirjath-baal"
+"07552" = "versi-color"
+"07805" = "sun-burning"
+"07929" = "shoulder-bone"
+"08176" = "gate-keeper"
+"08370" = "Shethar-boznai"
+"08415" = "water-supply"
+"08650" = "flag-staff"
+
+# Misprints of the electronic text; the first word must be there once.
+[misspellings]
+"00331" = { "analology" = "analogy" }
+"00351" = { "interogative" = "interrogative" }
+"00639" = { "forebearing" = "forbearing" }
+"00676" = { "sieze" = "seize" }
+"00776" = { "natins" = "nations" }
+"01151" = { "pronomial" = "pronominal" }
+"01512" = { "faetus" = "fœtus" }
+"02464" = { "galbanam" = "galbanum" }
+"02585" = { "patriach" = "patriarch" }
+"02664" = { "disquise" = "disguise" }
+"02930" = { "ceremial" = "ceremonial" }
+"03071" = { "prononimal" = "pronominal" }
+"03117" = { "chronicals" = "chronicles" }
+"03220" = { "artifical" = "artificial" }
+"03244" = { "acquatic" = "aquatic" }
+"03327" = { "mochery" = "mockery" }
+"03415" = { "grevious" = "grievous" }
+"03499" = { "excellancy" = "excellency" }
+"03851" = { "usused" = "unused" }
+"03864" = { "partrial" = "patrial" }
+"04150" = { "synogogue" = "synagogue" }
+"04324" = { "revulet" = "rivulet" }
+"04410" = { "kingsom" = "kingdom" }
+"04685" = { "beseiging" = "besieging" }
+"04882" = { "spoilation" = "spoliation" }
+"04931" = { "ordinace" = "ordinance" }
+"05034" = { "dishounour" = "dishonour" }
+"05059" = { "ministrel" = "minstrel" }
+"05144" = { "intransitivey" = "intransitively" }
+"05145" = { "priet" = "priest" }
+"05327" = { "runinous" = "ruinous" }
+"05475" = { "consel" = "counsel" }
+"05524" = { "idoalatrous" = "idolatrous" }
+"05676" = { "ususally" = "usually" }
+"05770" = { "jealosy" = "jealousy" }
+"05771" = { "mischeif" = "mischief" }
+"05916" = { "affict" = "afflict" }
+"05955" = { "grapegleanings" = "grape-gleanings" }
+"06170" = { "paterre" = "parterre" }
+"06202" = { "slopping" = "sloping" }
+"06207" = { "hyberbole" = "hyperbole" }
+"06213" = { "pracise" = "practise" }
+"06294" = { "occurent" = "occurrent" }
+"06440" = { "propect" = "prospect" }
+"06453" = { "techically" = "technically" }
+"06773" = { "libidinousnes" = "libidinousness" }
+"06887" = { "beseige" = "besiege" }
+"07138" = { "kinsfold" = "kinsfolk" }
+"07218" = { "itc" = "etc" }
+"07473" = { "shipherd" = "shepherd" }
+"08162" = { "wollen" = "woollen" }
+"08199" = { "extenssion" = "extension" }
+"08358" = { "intoxicaion" = "intoxication" }
+"08407" = { "Assyryrian" = "Assyrian" }
+"08423" = { "antidiluvian" = "antediluvian" }
+"08474" = { "facitious" = "factitious" }
+"08659" = { "ephithet" = "epithet" }
+
+# Other corrections: the entry's XML before and after, and why.
+
+[[fixes]]
+strong = "00155"
+was = "</w>; ; also"
+now = "</w>; also"
+why = "doubled semicolon"
+
+[[fixes]]
+strong = "00520"
+was = "i.e. <def>a cubit</def>;"
+now = "i.e. <def>a cubit</def>);"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "01511"
+was = "(in the m patrial"
+now = "(in the margin) patrial"
+why = "\"marg.)\" cut to \"m\""
+
+[[fixes]]
+strong = "01511"
+was = "bytransposition"
+now = "by transposition"
+why = "words run together"
+
+[[fixes]]
+strong = "01818"
+was = "(-thirsty)"
+now = "-thirsty)"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "01942"
+was = "rushing upon;</source> <meaning>by implication, of <def>falling)</def>; "
+now = "rushing upon; by implication, of <def>falling</def>);</source> <meaning>"
+why = "derivation cut inside a bracket"
+
+[[fixes]]
+strong = "01961"
+was = "be(-come), accomplished"
+now = "be(-come, accomplished"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "02600"
+was = "(nought, in vain"
+now = "(nought), in vain"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "02603"
+was = "(gracious(-ly), intreat"
+now = "(gracious(-ly))), intreat"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "02673"
+was = "</w>));"
+now = "</w>);"
+why = "bracket closed twice"
+
+[[fixes]]
+strong = "02916"
+was = "a demonstrative); from"
+now = "a denominative from"
+why = "\"denom.\" read as \"demon.\"; bracket misplaced"
+
+[[fixes]]
+strong = "02941"
+was = "2940</w>)"
+now = "2940</w>"
+why = "bracket never opened"
+
+[[fixes]]
+strong = "03283"
+was = "answering cry</meaning>"
+now = "answering cry)</meaning>"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "03722"
+was = "(an atonement,"
+now = "(an atonement),"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "03778"
+was = "Kasdites into Chaldea), patronymically"
+now = "Kasdites, into Chaldea; patronymically"
+why = "bracket never opened"
+
+[[fixes]]
+strong = "03778"
+was = "of that people</meaning>"
+now = "of that people)</meaning>"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "03824"
+was = "((faint)"
+now = "(faint)"
+why = "bracket opened twice"
+
+[[fixes]]
+strong = "03969"
+was = "fraction}"
+now = "fraction"
+why = "stray sign"
+
+[[fixes]]
+strong = "04060"
+was = "measure(-ing,"
+now = "measure(-ing),"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "04135"
+was = "circumcise(-ing), selves)"
+now = "circumcise(-ing, selves)"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "04363"
+was = "(Ezra 2:2 or"
+now = "(Ezra 2:2) or"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "04405"
+was = "</w>;</source>"
+now = "</w>);</source>"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "04581"
+was = "</w>; from"
+now = "</w>); from"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "04694"
+was = "fenced (city,"
+now = "fenced (city),"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "04791"
+was = "(<def>elevation</def>, figuratively"
+now = "(<def>elevation</def>), figuratively"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05071"
+was = "willing(-ly), offering)"
+now = "willing(-ly, offering)"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "05153"
+was = "ringing), i.e."
+now = "ringing, i.e."
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "05448"
+was = "</w>; from"
+now = "</w>); from"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05647"
+was = "labour(-ing man,"
+now = "labour(-ing man),"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05672"
+was = "</w>];"
+now = "</w>;"
+why = "stray bracket"
+
+[[fixes]]
+strong = "05762"
+was = "or perhaps (<w"
+now = "or (perhaps <w"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "05762"
+was = "</w> (as if plural"
+now = "</w>, as if plural"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "05762"
+was = ") (<w"
+now = ") <w"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "06203"
+was = "neck((-ed)"
+now = "neck(-ed))"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "06231"
+was = "oppress(-ion), -or)"
+now = "oppress(-ion, -or)"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "06256"
+was = "(meal-), what)"
+now = "(meal-, what)"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "06440"
+was = "6437</w>);"
+now = "6437</w>;"
+why = "bracket never opened"
+
+[[fixes]]
+strong = "06465"
+was = "; also <w src=\"H1187\">1187</w>)</source>"
+now = ";</source>"
+why = "the meaning cut in two"
+
+[[fixes]]
+strong = "06465"
+was = "; Baal Peor, (for a deity worshipped there"
+now = "; also (for <w src=\"H1187\">1187</w>) a deity worshipped there"
+why = "the meaning cut in two"
+
+[[fixes]]
+strong = "06471"
+was = "(often-), second"
+now = "(often-, second"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "06903"
+was = "(Aramaic), (corresponding"
+now = "(Aramaic), corresponding"
+why = "bracket opened twice"
+
+[[fixes]]
+strong = "07170"
+was = "any one, i.e."
+now = "any one), i.e."
+why = "bracket never closed"
+
+[[fixes]]
+strong = "07306"
+was = "(by implication, perceive"
+now = "(by implication) perceive"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "07320"
+was = "(or Romam from"
+now = "(or Romam) from"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "07390"
+was = "faint((-hearted), soft, tender ((-hearted), one)"
+now = "faint(-hearted), soft, tender (-hearted, one)"
+why = "brackets opened twice"
+
+[[fixes]]
+strong = "07618"
+was = "7617</w> through"
+now = "7617</w>) through"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "07651"
+was = "seven(-fold),-s, (-teen, -teenth), -th, times)"
+now = "seven(-fold, -s, -teen, -teenth, -th, times)"
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "07836"
+was = "diligently) early, in the morning)"
+now = "diligently, early, in the morning"
+why = "bracket never opened"
+
+[[fixes]]
+strong = "07857"
+was = "flow(-whelm,"
+now = "flow(-whelm),"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "07992"
+was = "cell)</def>"
+now = "cell</def>"
+why = "bracket never opened"
+
+[[fixes]]
+strong = "08059"
+was = "labor)</def>"
+now = "labor</def>"
+why = "bracket never opened"
+
+[[fixes]]
+strong = "08141"
+was = "(in plural or"
+now = "(in plural) or"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "08287"
+was = "8271</w>) and"
+now = "8271</w>)) and"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "08561"
+was = "(plural or"
+now = "(plural) or"
+why = "bracket never closed"
+
+[[fixes]]
+strong = "08628"
+was = "handclasping)"
+now = "handclasping"
+why = "bracket never opened"
+
+[[fixes]]
+strong = "01121"
+was = "<usage>afflicted"
+now = "<usage>+ afflicted"
+why = "sign lost"
+
+[[fixes]]
+strong = "03284"
+was = "<usage>owl"
+now = "<usage>+ owl"
+why = "sign lost"
+
+[[fixes]]
+strong = "03820"
+was = "<usage>care"
+now = "<usage>+ care"
+why = "sign lost"
+
+[[fixes]]
+strong = "02823"
+was = "<usage>meaning</usage>"
+now = "<usage>mean</usage>"
+why = "\"mean\" expanded to \"meaning\""
+
+[[fixes]]
+strong = "06291"
+was = "<usage>green figuratively</usage>"
+now = "<usage>green fig</usage>"
+why = "\"fig\" expanded to \"figuratively\""
+
+[[fixes]]
+strong = "02384"
+was = "expectation by"
+now = "especially by"
+why = "\"espec.\" expanded to \"expectation\""
+
+[[fixes]]
+strong = "05059"
+was = "expectation. to <def>play"
+now = "especially to <def>play"
+why = "\"espec.\" expanded to \"expectation\""
+
+[[fixes]]
+strong = "05104"
+was = "expectation the Nile"
+now = "especially the Nile"
+why = "\"espec.\" expanded to \"expectation\""
+
+[[fixes]]
+strong = "04013"
+was = "11:l5"
+now = "11:15"
+why = "letter for a digit"
+
+[[fixes]]
+strong = "03810"
+was = "(Samuel 9:4,5)"
+now = "(2 Samuel 9:4,5)"
+why = "book number lost"
+
+[[fixes]]
+strong = "03654"
+was = "Hebrews 13:14"
+now = "in Hebrew, 13, 14"
+why = "the verse numbers of the Hebrew text, read as the Epistle to the Hebrews"
+
+[[fixes]]
+strong = "02982"
+was = "original name"
+now = "aboriginal name"
+why = "word shortened"
+
+[[fixes]]
+strong = "03860"
+was = "properly"
+now = "popularly"
+why = "word misread"
+
+[[fixes]]
+strong = "06645"
+was = "an Israelite<"
+now = "an Israelitess<"
+why = "word shortened (a woman)"
+
+[[fixes]]
+strong = "01769"
+was = ":—</source>"
+now = ";</source>"
+why = "stray sign"
+
+[[fixes]]
+strong = "00097"
+was = "</w>.;"
+now = "</w>;"
+why = "stray full stop"
+
+[[fixes]]
+strong = "00477"
+was = "</w>.;"
+now = "</w>;"
+why = "stray full stop"
+
+[[fixes]]
+strong = "05619"
+was = "<def>de</def>lapidation"
+now = "<def>dilapidation</def>"
+why = "misprint, cut in two"
+
+[[fixes]]
+strong = "00241"
+was = "broadness</def>. i.e."
+now = "broadness</def>, i.e."
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "00548"
+was = "covenant</def>. an"
+now = "covenant</def>, an"
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "00991"
+was = "Beten</def>. a"
+now = "Beten</def>, a"
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "01367"
+was = "landmark. place"
+now = "landmark, place"
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "03427"
+was = "judge. in"
+now = "judge, in"
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "03611"
+was = "root means. to"
+now = "root meaning to"
+why = "word misread"
+
+[[fixes]]
+strong = "04406"
+was = "thing. word"
+now = "thing, word"
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "04419"
+was = "second. sense"
+now = "second sense"
+why = "stray full stop"
+
+[[fixes]]
+strong = "05385"
+was = "feminine. passive"
+now = "feminine passive"
+why = "stray full stop"
+
+[[fixes]]
+strong = "05397"
+was = "<def>intellect</def>. or"
+now = "<def>intellect</def>, or"
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "05548"
+was = "root. meaning"
+now = "root meaning"
+why = "stray full stop"
+
+[[fixes]]
+strong = "06302"
+was = "</w>. <def>ransomed"
+now = "</w>; <def>ransomed"
+why = "full stop for a semicolon"
+
+[[fixes]]
+strong = "07161"
+was = "resemblance. an"
+now = "resemblance, an"
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "07476"
+was = "grasp</def>. i.e."
+now = "grasp</def>, i.e."
+why = "full stop for a comma"
+
+[[fixes]]
+strong = "01499"
+was = "perverting.. gozal"
+now = "perverting. gozal"
+why = "stray full stop"
+
+[[fixes]]
+strong = "05791"
+was = "crooked., falsifying"
+now = "crooked, falsifying"
+why = "stray full stop"
+
+[[fixes]]
+strong = "04605"
+was = "properly,the"
+now = "properly, the"
+why = "words run together"
+
+[[fixes]]
+strong = "06767"
+was = "rattling</def>),a"
+now = "rattling</def>), a"
+why = "words run together"
+
+[[fixes]]
+strong = "07287"
+was = "rule,(-r"
+now = "rule(-r"
+why = "stray comma"
+
+[[fixes]]
+strong = "08269"
+was = "lord,(-task-)master"
+now = "lord, (task-) master"
+why = "words run together"
+
+[[fixes]]
+strong = "03259"
+was = "agree,(maxke an)"
+now = "agree, (make an)"
+why = "misprint"
+
+[[fixes]]
+strong = "00802"
+was = "</w>;(used"
+now = "</w>; (used"
+why = "words run together"
+
+[[fixes]]
+strong = "01100"
+was = "</w>;(often"
+now = "</w>; (often"
+why = "words run together"
+
+[[fixes]]
+strong = "03808"
+was = "though...,(can-)"
+now = "though..., (can-)"
+why = "words run together"
+
+[[fixes]]
+strong = "01997"
+was = "; , the same"
+now = "; the same"
+why = "stray comma"

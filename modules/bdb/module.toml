@@ -1,0 +1,1205 @@
+# Build configuration for the Brown-Driver-Briggs Hebrew and English Lexicon.
+# Built by: python3 -m swordtools.build bdb   (see the repository README)
+
+[module]
+name = "BDB"
+conf_file = "bdb.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/bdb/bdb"
+tei = "bdb.tei.xml"
+
+# The conf fields after ModDrv/DataPath (which come from [module]), in order.
+# A list value repeats the key.
+[conf]
+Description = "Brown-Driver-Briggs Hebrew and English Lexicon"
+Abbreviation = "BDB"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+Feature = ["HebrewDef"]
+Version = "1.0.2"
+"History_1.0.0" = "First release (2026-10-06): the full text of BDB from BibleAquifer's edition, keyed by Strong's number, with OpenScriptures' lettered Strong's numbers and TWOT numbers, and 184 corrections to errors of the digitization (wrong Strong's numbers, misread headword letters, broken markup)."
+"History_1.0.1" = "Each entry is stored under its Strong's number as five digits (00001, as CrossWire's Strong's lexicons key theirs), and its other keys link there, so JSword front ends such as AndBible find it however the number is spelled (before, that depended on the order of the module's keys). In SWORD 1.9 front ends a linked key (such as H0001) shows its link text instead of the entry. The fields BDB marks are tagged in TEI with normalized values: Strong's and TWOT numbers, the headword, homograph number, occurrence count, parts of speech, verb stems and forms, sense numbers and glosses, and the senses are nested by their numbers as far as these can be ordered. The text is unchanged, apart from 29 homograph numerals the digitization read as digits, now I. and II."
+"History_1.0.2" = "Every entry's header line gives the word's transliteration and OpenScriptures' one-line gloss. References follow the Hebrew Bible's verse numbers throughout (Versification=Leningrad): 309 that had been turned into English numbers are as BDB prints them again. Seven entries the text lacked (Arisai, Jalon, Sheshbazzar and others), 116 Strong's numbers and about 1,200 links between entries are added from OpenScriptures; a link to a word opens that word's own entry; links that a misread letter led to the wrong article are corrected. The words under one number are marked as entries of their own, the most frequent first. BDB's counts of further occurrences (+ 19 t.) are tagged, and the stems BDB abbreviates Pō‘l. and Hithpō‘l. are named polel and hithpolel. Three articles that had been cut in two (among them the preposition עַל, H5921) are whole again, and three verb stems the text lacked (the Piel of כלה H3615, the Niphal of נשא H5375, the Hiphil of הס H2013) are added in short form (2026-12-23)."
+# The verse numbering of the references (a dictionary is not keyed by verse,
+# so most front ends ignore this; it tells a reader which Bible to map from).
+Versification = "Leningrad"
+MinimumVersion = "1.5.11"
+LCSH = "Hebrew language--Dictionaries--English."
+DistributionLicense = "Creative Commons: BY 4.0"
+TextSource = "https://github.com/BibleAquifer/BDBHebrewLexicon"
+About = """
+A Hebrew and English Lexicon of the Old Testament, by Francis Brown, S. R. Driver and Charles A. Briggs (1906), with its Biblical Aramaic part. Public domain.
+
+The text is BibleAquifer's edition (github.com/BibleAquifer/BDBHebrewLexicon and BDBAramaicLexicon, CC0), which descends from Sefaria's digitization as converted by James Cuénod (github.com/jcuenod/BDB). The lettered Strong's numbers (H1254a) and the TWOT numbers come from the Open Scriptures Hebrew Lexicon (github.com/openscriptures/HebrewLexicon), licensed CC BY 4.0, which is why this module carries that license. Known errors in the digitization (wrong Strong's numbers and misread headword letters) are corrected; the list is in the project's repository.
+
+Each entry is keyed by Strong's number (H1254); a lettered number (H1254A) leads to its own BDB entry, and each BDB article (a root and the words under it) has a key of its own (BDB01396). The number also works as five digits (00001), the form CrossWire's Strong's lexicons use; the entry is stored there, and its other keys are links to it, which SWORD 1.9 front ends show as link text rather than following (JSword front ends such as AndBible follow them).
+
+Built by the Bible Study Time project (study-app-data). Our merge work is released under CC0.
+"""
+
+# The pinned inputs, fetched from their commit URLs at build time (too large
+# to commit; see swordtools/sources.py). The build checks each file's sha256.
+[[sources]]
+file = "aquifer-hebrew-000.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/000.content.json"
+sha256 = "a58bd1e2e5d001ce8d34dd0773ffb4f02d8d700f3ab07bd60a9afd539e4181dd"
+
+[[sources]]
+file = "aquifer-hebrew-001.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/001.content.json"
+sha256 = "b94a8b20c976650a7525a9ac3bdd9ff9a53ae7970c7015725496646a442ce0ee"
+
+[[sources]]
+file = "aquifer-hebrew-002.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/002.content.json"
+sha256 = "4ef7c7898b6cba749867c92899dd481a2d69d1aa3baec381cb21a578235a7611"
+
+[[sources]]
+file = "aquifer-hebrew-003.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/003.content.json"
+sha256 = "a25fa120eac47ef61130bc8718446cfec5c0a7e8a1d8475b5d5fae4372f13036"
+
+[[sources]]
+file = "aquifer-hebrew-004.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/004.content.json"
+sha256 = "ed1e69970e55dbafa76f731ec95e1509c2f1acb477670c6268ef67f18d115266"
+
+[[sources]]
+file = "aquifer-hebrew-005.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/005.content.json"
+sha256 = "0de67ed190dd7c161627c8eb0821ae41bd03610343a410224cb8afd05eab3944"
+
+[[sources]]
+file = "aquifer-hebrew-006.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/006.content.json"
+sha256 = "f9c7a4c1f0efe29428d08602babc544e4d6335f5d9d32f7d2eb78838b2105e91"
+
+[[sources]]
+file = "aquifer-hebrew-007.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/007.content.json"
+sha256 = "08cf84e0b11defa1c1b6f07438e67888d0bea5ae2cb790c0716ae7b6e1690518"
+
+[[sources]]
+file = "aquifer-hebrew-008.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/008.content.json"
+sha256 = "6437144a18fbf877e7258f96e108f6d73d20d4038f87ba6d1e1032c836b2b314"
+
+[[sources]]
+file = "aquifer-hebrew-009.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/009.content.json"
+sha256 = "debf3a97ae534370b62b90ac86f91a7cd5b36e73f881184b16c636b29b3bace6"
+
+[[sources]]
+file = "aquifer-hebrew-010.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/010.content.json"
+sha256 = "f01367fd45e4327ae5da8b4a42f9284de2a527ab6fd4b9939f00c8a36385fa76"
+
+[[sources]]
+file = "aquifer-hebrew-011.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/011.content.json"
+sha256 = "99babcbaeb6c682b426fff905ccbacca6cae6f427b27d8d6451afd848efe214f"
+
+[[sources]]
+file = "aquifer-hebrew-012.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/012.content.json"
+sha256 = "14ca875eb0fe214c31dfd3e55cd63ccc332ad9717fc3c8fffa007c9b5f392d96"
+
+[[sources]]
+file = "aquifer-hebrew-013.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/013.content.json"
+sha256 = "a52f99b40d1b8c5664b4f74607854f2bcef82300c28c7fc90f7f7c4b364f1b1a"
+
+[[sources]]
+file = "aquifer-hebrew-014.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/014.content.json"
+sha256 = "8b73c8f35af5a98d8465ff3cb435a90d7da5aa947f108ba9c360ca09d203480d"
+
+[[sources]]
+file = "aquifer-hebrew-015.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/015.content.json"
+sha256 = "c8c2594d1219e79d1071d56c4c83b148c3abe9d08a662ab059e8e3141fd5bf0b"
+
+[[sources]]
+file = "aquifer-hebrew-016.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/016.content.json"
+sha256 = "7306d52cb468bef8bf3e65c2e4e16237759806aad69101191588f7a28dd98e85"
+
+[[sources]]
+file = "aquifer-hebrew-017.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/017.content.json"
+sha256 = "857715c3aea99799685deca8bce368f9bd2f95b3df54d855dc6bdb7dbfa09279"
+
+[[sources]]
+file = "aquifer-hebrew-018.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/018.content.json"
+sha256 = "3bece8d18f10ef0fdcad7de1032ac78fff32beb5f7f75999d885c02f93f2e4b7"
+
+[[sources]]
+file = "aquifer-hebrew-019.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/019.content.json"
+sha256 = "fe061bd9b42311c8694d23ca81d09499483e95d6e10efade7dda29dd3f902690"
+
+[[sources]]
+file = "aquifer-hebrew-020.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/020.content.json"
+sha256 = "13b8333dd3cca46090b5371dda90a1925ceafe66bdaca0339e917ed3822401b9"
+
+[[sources]]
+file = "aquifer-hebrew-021.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/021.content.json"
+sha256 = "d5838fbb37bac3e3932065ffb31e54191b04ee1c3dfd21b1d597b6db1cc40171"
+
+[[sources]]
+file = "aquifer-hebrew-022.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBHebrewLexicon/09fbdf34f82c2e020f772cb578a2bcc0383f5a32/eng/json/022.content.json"
+sha256 = "1e82e8e12c3174ce1e4549129d666710e8000888a44f29a1020e83eb1e79a440"
+
+[[sources]]
+file = "aquifer-aramaic-000.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/000.content.json"
+sha256 = "eb17056624de1d642bd7b7fa3c573505e392cab904992c78b97fbd8b31af347e"
+
+[[sources]]
+file = "aquifer-aramaic-001.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/001.content.json"
+sha256 = "f22f0dcd53354287aff773f9164b88a53548cb754da2f91aadd591f56b79a2d4"
+
+[[sources]]
+file = "aquifer-aramaic-002.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/002.content.json"
+sha256 = "2dddb6bdabb5261d744ce5f77018559e566a97cd9d75bbe21a3b10379f8731e7"
+
+[[sources]]
+file = "aquifer-aramaic-003.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/003.content.json"
+sha256 = "e520e5ab015a3608b7a4756e06855b085c8fef27962eacf00f45b345bce05563"
+
+[[sources]]
+file = "aquifer-aramaic-004.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/004.content.json"
+sha256 = "b9204f7f7acbcac0b5314066e0f1837d622a058bd2bc7e56c3a7f194cc739776"
+
+[[sources]]
+file = "aquifer-aramaic-005.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/005.content.json"
+sha256 = "f78ae845bc376e25dda0c6c50b0ab8f949316ae8f68dbafedff7d3496c6dbbb7"
+
+[[sources]]
+file = "aquifer-aramaic-006.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/006.content.json"
+sha256 = "676373b149847ed6c32080379f730fc6593e2514705ee15ef6de2aa212c3689f"
+
+[[sources]]
+file = "aquifer-aramaic-007.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/007.content.json"
+sha256 = "8682f149e60c8377ea1ef78a8c3aeeebe46833fff589683ec74e40fcef283bf6"
+
+[[sources]]
+file = "aquifer-aramaic-008.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/008.content.json"
+sha256 = "1123de6af90e6c8755c99942dc3ff81b1912c6d0f850e71349dab083c0e0cfaa"
+
+[[sources]]
+file = "aquifer-aramaic-009.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/009.content.json"
+sha256 = "73d194e40b4af5c7e45e74962305d07c972f6dd751aec10bff5b9e166f011fd6"
+
+[[sources]]
+file = "aquifer-aramaic-010.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/010.content.json"
+sha256 = "935bd38b05617c9affb9901351bcf7543b5411c8c2c08a4c50b1ce7c0e6f2018"
+
+[[sources]]
+file = "aquifer-aramaic-011.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/011.content.json"
+sha256 = "97a7a8d6e38f5cc340350b19a048e0aeb4d5b7db5f6b29160094df8588c32518"
+
+[[sources]]
+file = "aquifer-aramaic-012.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/012.content.json"
+sha256 = "ff044fd50d5000e34af9267f717bd947e0c8d9527c0f98b9c413d805f82cd94b"
+
+[[sources]]
+file = "aquifer-aramaic-013.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/013.content.json"
+sha256 = "f8e65cf4ed40ccd7ddedb45e24d0dede5aabd71c43f878436a45c2834974cde2"
+
+[[sources]]
+file = "aquifer-aramaic-014.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/014.content.json"
+sha256 = "afa1d1b3f6b8471adbdc9be7e00d13f312a738d5f4e3c5b5b17c7548a7fc26c8"
+
+[[sources]]
+file = "aquifer-aramaic-015.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/015.content.json"
+sha256 = "da62a1222c0abbcef86ca7782e518521288fca9ea72bc1ec5716539c850d7180"
+
+[[sources]]
+file = "aquifer-aramaic-016.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/016.content.json"
+sha256 = "a0b75259414996015332c46686f14a575715f50b398267f9d931daf830c6cb8b"
+
+[[sources]]
+file = "aquifer-aramaic-017.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/017.content.json"
+sha256 = "a82bf644b0ab2aad4eff9e0d5b05b2a369a223672dea4f3e4a207d962b740eb9"
+
+[[sources]]
+file = "aquifer-aramaic-018.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/018.content.json"
+sha256 = "d46662b43f92dbee1cdc28fe47cad9215d12194b23ec5803d60da58a833d181b"
+
+[[sources]]
+file = "aquifer-aramaic-019.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/019.content.json"
+sha256 = "d3be34be7820b0898ce12a22b257bb58063c5893fab3107ea0cdacf02c77b2c2"
+
+[[sources]]
+file = "aquifer-aramaic-020.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/020.content.json"
+sha256 = "98a454b97fffff7f7e7da43206bf17e40b284255cd49c14cbd55a84a7665f81a"
+
+[[sources]]
+file = "aquifer-aramaic-021.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/021.content.json"
+sha256 = "5253bb2a4593ad73b564f067eeaca5462dfb2d139e0f60369fc3901774920a8c"
+
+[[sources]]
+file = "aquifer-aramaic-022.content.json"
+fetch = true
+url = "https://raw.githubusercontent.com/BibleAquifer/BDBAramaicLexicon/7ccfaf4e5cd62763d5481e58d6a2dcfea8527c99/eng/json/022.content.json"
+sha256 = "e0ecf0dc6dd5730ace167e6f44eb3506d4b323332133115f5fb6d27205be2acb"
+
+[[sources]]
+file = "openscriptures-BrownDriverBriggs.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/HebrewLexicon/21c9add13bc727d3a951361778e97e3ff7afd1ce/BrownDriverBriggs.xml"
+sha256 = "2b52658a4323d91674cda4090ab8b3ebddfff640f4f18143c28300e80b2c38f8"
+
+[[sources]]
+file = "openscriptures-LexicalIndex.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/HebrewLexicon/21c9add13bc727d3a951361778e97e3ff7afd1ce/LexicalIndex.xml"
+sha256 = "8f7a605c58899d2f44430149c143c00903976e1e91232476677972a69e5bc85f"
+
+# The audit's extra inputs (modules/bdb/audit.py; the build doesn't read
+# them): Strong's dictionary, the OpenScriptures Hebrew Bible, and James
+# Cuénod's converter with Sefaria's digitization, whose output shows which
+# errors predate BibleAquifer. Fetched and checked like the sources above.
+
+[[audit_sources]]
+file = "openscriptures-HebrewStrong.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/HebrewLexicon/21c9add13bc727d3a951361778e97e3ff7afd1ce/HebrewStrong.xml"
+sha256 = "a628f4f89f8bdaf2483fd3faf1abc8653cc6717758dfc9f24beb7571d9bdd0c4"
+
+[[audit_sources]]
+file = "morphhb-1Chr.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/1Chr.xml"
+sha256 = "8b59992b6607c6ca0fc423813be8cc244f011c1da32bc8485c0c0f581a897ed4"
+
+[[audit_sources]]
+file = "morphhb-1Kgs.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/1Kgs.xml"
+sha256 = "832ba10f605dce34c4888ee0a795d91edc2b293391d6ae9c36c36c6350761a3e"
+
+[[audit_sources]]
+file = "morphhb-1Sam.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/1Sam.xml"
+sha256 = "960432732c22286b82d80b6b25af8d10dc5f2e82a4e5e48b2e3a1b1eea17f3cb"
+
+[[audit_sources]]
+file = "morphhb-2Chr.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/2Chr.xml"
+sha256 = "507294e8ca0fcf31ec25fe62fa24a7f2581f53116519bf08cfe96ff85e9c99fb"
+
+[[audit_sources]]
+file = "morphhb-2Kgs.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/2Kgs.xml"
+sha256 = "056db5393beaef0a1159d9bcaac7dfd865df9bab2eb240ea90e9fa3f0c0e7449"
+
+[[audit_sources]]
+file = "morphhb-2Sam.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/2Sam.xml"
+sha256 = "e7793e141ed94eadbd2dfb23936abbb4062e81a7dcd41114a6e36644f50b8333"
+
+[[audit_sources]]
+file = "morphhb-Amos.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Amos.xml"
+sha256 = "6ad94c6a18076762f1a458720c62156d354e5111ee25719b7792b70792d0084d"
+
+[[audit_sources]]
+file = "morphhb-Dan.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Dan.xml"
+sha256 = "bc69d0fa9708dacb11ea6d587509250bf1bcc1b4343eac2d6e97f8b41518fc0d"
+
+[[audit_sources]]
+file = "morphhb-Deut.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Deut.xml"
+sha256 = "04f8087442a1e67a631cd70f2ac4e42fe0a780ae132edb165a3a29f3f290358f"
+
+[[audit_sources]]
+file = "morphhb-Eccl.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Eccl.xml"
+sha256 = "2dfc858d19048f6479eca33b9fe781c2d7e9059e9ae3ab0b37b802d3afec02bb"
+
+[[audit_sources]]
+file = "morphhb-Esth.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Esth.xml"
+sha256 = "f9b5b8adaf504dcac409bb6a27c9328967f47eeb4e920070cd53ef5301299019"
+
+[[audit_sources]]
+file = "morphhb-Exod.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Exod.xml"
+sha256 = "04868367cdacb6ccdc61488e923e20f918172042e6437842a0621f63ac5b847f"
+
+[[audit_sources]]
+file = "morphhb-Ezek.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Ezek.xml"
+sha256 = "90bf8adfa66b2f6695c702263fe668755c99c6afc386202c12de4f704f5d4e46"
+
+[[audit_sources]]
+file = "morphhb-Ezra.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Ezra.xml"
+sha256 = "fb28ff697d0ee17eba5b4db47fb7261ee1870cea0d5701bfc77c9e28d4138129"
+
+[[audit_sources]]
+file = "morphhb-Gen.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Gen.xml"
+sha256 = "0526e5c9a5fb4d907847645f954ed3d1268fa69decbd872056cedd2668d86449"
+
+[[audit_sources]]
+file = "morphhb-Hab.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Hab.xml"
+sha256 = "2592b212d816775adc8dac46bd0c46263982c308a186dde64dfb8239c57bd2d1"
+
+[[audit_sources]]
+file = "morphhb-Hag.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Hag.xml"
+sha256 = "26ebbae4fe491cf89ce70e1264cbcbf66a562b497cb214b677e67a9a43ad545c"
+
+[[audit_sources]]
+file = "morphhb-Hos.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Hos.xml"
+sha256 = "f38ae44a3a97d142768bd5f4d40e77b69265184f9a5aec9e6af1b9b226e8daae"
+
+[[audit_sources]]
+file = "morphhb-Isa.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Isa.xml"
+sha256 = "0807678de609bdef284bed5400b94ddab570d101b593c7f59ae1939015572fa2"
+
+[[audit_sources]]
+file = "morphhb-Jer.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Jer.xml"
+sha256 = "1a7ad7bc26a2cae1d3964230e8eb73043bc1f32505cb86cd69a25261dc39f493"
+
+[[audit_sources]]
+file = "morphhb-Job.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Job.xml"
+sha256 = "7db3311184122f37a8fd52f3c7c0c4a6d2da7b77ee82f4fdb26bcba9171d297f"
+
+[[audit_sources]]
+file = "morphhb-Joel.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Joel.xml"
+sha256 = "c0fefc6881afe949b023968106cdccc05a690734b8bb6e9aa48914d77e5369af"
+
+[[audit_sources]]
+file = "morphhb-Jonah.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Jonah.xml"
+sha256 = "1e1afcc3aaba1399d5c884ee106894c6bfca87c8c81fa57783ab75a923eee17d"
+
+[[audit_sources]]
+file = "morphhb-Josh.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Josh.xml"
+sha256 = "a066200ab2269c0a86a2e9ba119a3d0fce8c5f7ecc44bb53ec134b83dffc6006"
+
+[[audit_sources]]
+file = "morphhb-Judg.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Judg.xml"
+sha256 = "3b3a909f04041dbd52dc6b7293a96ce75d94db8a90fdeda878943db7b8fac57f"
+
+[[audit_sources]]
+file = "morphhb-Lam.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Lam.xml"
+sha256 = "be68fc6a913313367280c2596e28733ee8cf877c12a65227237733b40d0248c4"
+
+[[audit_sources]]
+file = "morphhb-Lev.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Lev.xml"
+sha256 = "e21e70265c9ef500182f8ccb4f4e1186e5a79e1169d24cef23cc479baf07b191"
+
+[[audit_sources]]
+file = "morphhb-Mal.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Mal.xml"
+sha256 = "1583e6a701406dce7b8c2bf85e3522ec31383756de130685fc7c2eb6df8964b2"
+
+[[audit_sources]]
+file = "morphhb-Mic.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Mic.xml"
+sha256 = "267e111adc1b941e32444816af07aa136ecde02cb315cd42597f78b393e67a01"
+
+[[audit_sources]]
+file = "morphhb-Nah.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Nah.xml"
+sha256 = "5993b28bdbee3c922e3e93002d343a655493e8bd45e3472f3b62d77beadcb62c"
+
+[[audit_sources]]
+file = "morphhb-Neh.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Neh.xml"
+sha256 = "be082e95c206469122455b9849d4dd08da50c817732d8198c1beece90402801a"
+
+[[audit_sources]]
+file = "morphhb-Num.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Num.xml"
+sha256 = "02e4febfcc027d10b3e35e4f091eae67a40d26f37b6254faac6b4af053fe4896"
+
+[[audit_sources]]
+file = "morphhb-Obad.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Obad.xml"
+sha256 = "1e893e552a7ed7e2e6d4048637ff5da8a2853a9e4432f4095cede80b959d850c"
+
+[[audit_sources]]
+file = "morphhb-Prov.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Prov.xml"
+sha256 = "964f99c00239b53b854c4686c99490c8d1ac7664784a30afdfc23781a3abb161"
+
+[[audit_sources]]
+file = "morphhb-Ps.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Ps.xml"
+sha256 = "fe55eef316a65fb0f46d833d526ca2fd722e86ff7339f1a39f0c5b7f9062ced2"
+
+[[audit_sources]]
+file = "morphhb-Ruth.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Ruth.xml"
+sha256 = "fb6a2660383c7176941cb87b2be182ef634b66d49d057635869f4d9cb1f0a11e"
+
+[[audit_sources]]
+file = "morphhb-Song.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Song.xml"
+sha256 = "5cd6ae36d32c059aaf794af5a5eaed914ac643486db3e412eb0b969760db82ca"
+
+[[audit_sources]]
+file = "morphhb-Zech.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Zech.xml"
+sha256 = "2e287c8d0e0abd3bf601eb8ef9b4ee6ca3ae12cf36c0ed1612a7dcca54a2e777"
+
+[[audit_sources]]
+file = "morphhb-Zeph.xml"
+fetch = true
+url = "https://raw.githubusercontent.com/openscriptures/morphhb/3d15126fb1ef74867fc1434be1942e837932691f/wlc/Zeph.xml"
+sha256 = "eb5bd2a745fba1ffeed31dfafd834ce7c290929c992390be1a2b9451d22dea2e"
+
+[[audit_sources]]
+file = "cuenod-main.py"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/main.py"
+sha256 = "f3b693ece87de115cb0845366875ddd6fb1312ee87bc2ed8037735f79ac16579"
+
+[[audit_sources]]
+file = "cuenod-raw.html"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/data/raw.html"
+sha256 = "5127427a1193a826ff6fd575980c3f9f0269deef9017f2ab8beb8f3086784ee5"
+
+[[audit_sources]]
+file = "cuenod-bhwebb-unicode-map.tsv"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/data/bhwebb-unicode-map.tsv"
+sha256 = "1a3598a6d74190e514fa03737d4650513c35018eb29548423e5fc9d5d7879c4f"
+
+[[audit_sources]]
+file = "cuenod-bwhebb_authoritative_map.json"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/fixtures/bwhebb_authoritative_map.json"
+sha256 = "beca0053ea68197e17cb166057ca0375cbd4b522465b1b9c164c47ff1234780a"
+
+[[audit_sources]]
+file = "cuenod-bwhebb_overrides.json"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/fixtures/bwhebb_overrides.json"
+sha256 = "4414096cc8a4d38c4a77cc17872e71ee4774270b4b5fadb7730c9cafb4c00a06"
+
+[[audit_sources]]
+file = "cuenod-bwhebb_x_as_tsadi.json"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/fixtures/bwhebb_x_as_tsadi.json"
+sha256 = "2f58bb937f69aba5ff8e6587171b3bb0492cfaaea78c2caef9f541bf49b3d43e"
+
+[[audit_sources]]
+file = "cuenod-script_overrides.json"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/fixtures/script_overrides.json"
+sha256 = "bb791ee30aa680f6dccfb1e4bf76994e7dcb5d5ebf68d7180b66ac77c7d5f33f"
+
+[[audit_sources]]
+file = "cuenod-xbr_overrides.json"
+fetch = true
+url = "https://raw.githubusercontent.com/jcuenod/BDB/96a250094944cc439a8f7f7c56812eed90370fd8/fixtures/xbr_overrides.json"
+sha256 = "9a37bb519bc051ddba9aff8799d5c92b7170e58d7902c93c63d14b3ac32c2c68"
+
+# BDB's bold labels, split into tokens (merge.py's classify): each token
+# here is [kind, code]. Kinds: class (a word class), proper ("pr." after
+# "n.": a proper name; alone, a pronoun), kind (what a proper name names),
+# qual (a further part-of-speech qualifier), gen, number, state (these
+# make up a pos norm when they follow a class, "n.m.pl." = noun.m.pl),
+# stem (gram type="stem", the codes UBSHebrew's [form_token] uses), verbform,
+# label (lbl type, n), gloss (a word or phrase of a gloss that would
+# otherwise read as a label), join (a word between labels, kept as text),
+# text (not a label: kept as bold text, listed in FIXES.md). A sense
+# number (2, b, II, 3b) needs no entry, nor does a gloss word; a word
+# ending in a dot that isn't here stops the build.
+[bold_label]
+"n." = ["class", "noun"]
+"subst." = ["class", "noun"]
+"vb." = ["class", "verb"]
+"adj." = ["class", "adj"]
+"adv." = ["class", "adv"]
+"prep." = ["class", "prep"]
+"conj." = ["class", "conj"]
+"pron." = ["class", "pron"]
+"part." = ["class", "part"]
+"interj." = ["class", "intj"]
+"pr." = ["proper"]
+"m." = ["gen", "m"]
+"f." = ["gen", "f"]
+"comm." = ["gen", "c"]
+"pl." = ["number", "pl"]
+"du." = ["number", "du"]
+"sg." = ["number", "sg"]
+"loc." = ["kind", "place"]
+"gent." = ["kind", "gent"]
+"terr." = ["kind", "land"]
+"mont." = ["kind", "mount"]
+"fl." = ["kind", "river"]
+"flum." = ["kind", "river"]
+"div." = ["kind", "god"]
+"dei" = ["kind", "god"]
+"font." = ["kind", "spring"]
+"urb." = ["kind", "city"]
+"trib." = ["kind", "tribe"]
+"denom." = ["qual", "denom"]
+"coll." = ["qual", "coll"]
+"abstr." = ["qual", "abstr"]
+"intens." = ["qual", "intens"]
+"indecl." = ["qual", "indecl"]
+"num." = ["qual", "num"]
+"ord." = ["qual", "ord"]
+"quadril." = ["qual", "quadril"]
+"demonstr." = ["qual", "dem"]
+"interrog." = ["qual", "int"]
+"interr." = ["qual", "int"]
+"rel." = ["qual", "rel"]
+"indef." = ["qual", "indf"]
+"emph." = ["state", "emphatic"]
+"cstr." = ["state", "construct"]
+"abs." = ["state", "absolute"]
+"Qal" = ["stem", "qal"]
+"Niph." = ["stem", "niphal"]
+"Pi." = ["stem", "piel"]
+"Pu." = ["stem", "pual"]
+"Hiph." = ["stem", "hiphil"]
+"Hoph." = ["stem", "hophal"]
+"Hithp." = ["stem", "hithpael"]
+"Pe." = ["stem", "peal"]
+"Pa." = ["stem", "pael"]
+"Haph." = ["stem", "haphel"]
+"Hithpe." = ["stem", "hithpeel"]
+"Pe‘îl" = ["stem", "peil"]
+"Pilp." = ["stem", "pilpel"]
+"Hithpalp." = ["stem", "hithpalpel"]
+"Pō‘l." = ["stem", "polel"]
+"Hithpō‘l." = ["stem", "hithpolel"]
+"Pf." = ["verbform", "perfect"]
+"Impf." = ["verbform", "imperfect"]
+"Pt." = ["verbform", "participle"]
+"Qr" = ["label", "qere"]
+"loc" = ["kind", "place"]
+"gent" = ["kind", "gent"]
+"adj" = ["class", "adj"]
+"vb" = ["class", "verb"]
+"verb" = ["class", "verb"]
+"subst" = ["class", "noun"]
+"pr" = ["proper"]
+"denom" = ["qual", "denom"]
+"coll" = ["qual", "coll"]
+"divin" = ["kind", "god"]
+"du" = ["number", "du"]
+"Po" = ["stem", "poel"]
+"adj. verb." = ["class", "adj.verbal"]
+"adj. verb" = ["class", "adj.verbal"]
+"adj. verbal." = ["class", "adj.verbal"]
+"adj. vb." = ["class", "adj.verbal"]
+"adj.vb" = ["class", "adj.verbal"]
+"of 3 s." = ["person-number", "3", "sg"]
+"B2" = ["sense", "B.2"]
+"Et" = ["join"]
+"NH" = ["label", "lang", "NH"]
+"P" = ["label", "source", "P"]
+"I pray" = ["gloss"]
+"exhortation I" = ["gloss"]
+"mark of accus." = ["gloss"]
+"Ez" = ["text", "the book abbreviation of the reference that follows (Ez 16:47)"]
+"Be GFM" = ["text", "scholars' sigla (Be, GFM: Bertheau, G. F. Moore)"]
+"tw<m;Arp'[}" = ["text", "garbled Hebrew (עֲפַר מָוֶת, Ps 22:16, in a Latin-letter font, reversed)"]
+"Pō‘." = ["stem", "poel"]
+"Pō‘" = ["stem", "poel"]
+"Po‘." = ["stem", "poel"]
+"Po‘ēl" = ["stem", "poel"]
+"Po‘el" = ["stem", "poel"]
+"Poe‘l" = ["stem", "poel"]
+"Pō‘ēl" = ["stem", "poel"]
+"Pô‘ēl" = ["stem", "poel"]
+"Pô‘el" = ["stem", "poel"]
+"Poe‘ēl" = ["stem", "poel"]
+"Poel" = ["stem", "poel"]
+"Pō‘lēl" = ["stem", "polel"]
+"Pô‘lēl" = ["stem", "polel"]
+"Pōl‘ēl" = ["stem", "polel"]
+"Pôl‘el" = ["stem", "polel"]
+"Po‘lel" = ["stem", "polel"]
+"Polel" = ["stem", "polel"]
+"Pō‘lal" = ["stem", "polal"]
+"Pō‘al" = ["stem", "poal"]
+"Po‘al" = ["stem", "poal"]
+"Hithpō‘." = ["stem", "hithpoel"]
+"Hithpō‘" = ["stem", "hithpoel"]
+"Hithpô‘." = ["stem", "hithpoel"]
+"Hithpō‘leēl" = ["stem", "hithpolel"]
+"Pₑ‘îl" = ["stem", "peil"]
+"Pi‘lēl" = ["stem", "pilel"]
+"Pi‘lel" = ["stem", "pilel"]
+"Pa‘lel" = ["stem", "palel"]
+"Hithpa‘lēl" = ["stem", "hithpalel"]
+"Pe‘al‘al" = ["stem", "pealal"]
+"Piel" = ["stem", "piel"]
+"Pi" = ["stem", "piel"]
+"qal" = ["stem", "qal"]
+"Pual" = ["stem", "pual"]
+"Pu" = ["stem", "pual"]
+"Niph" = ["stem", "niphal"]
+"Hiph" = ["stem", "hiphil"]
+"Hoph" = ["stem", "hophal"]
+"Hêphal" = ["stem", "hophal"]
+"Pe" = ["stem", "peal"]
+"Pilpēl" = ["stem", "pilpel"]
+"Pilp" = ["stem", "pilpel"]
+"Hithpalp" = ["stem", "hithpalpel"]
+"divin." = ["kind", "god"]
+"deae." = ["kind", "goddess"]
+"mens." = ["kind", "month"]
+"unit." = ["qual", "unit"]
+"prm." = ["proper-gen", "m"]
+"Hitp." = ["stem", "hithpael"]
+"mark of the gen." = ["gloss"]
+"Prep." = ["class", "prep"]
+"Conj." = ["class", "conj"]
+"Pron." = ["class", "pron"]
+"Interj." = ["class", "intj"]
+"Interrog." = ["qual", "int"]
+"hypoth." = ["qual", "hypoth"]
+"acc." = ["qual", "acc"]
+"accus." = ["qual", "acc"]
+"temp." = ["qual", "temp"]
+"ordin." = ["qual", "ord"]
+"intrans." = ["qual", "intrans"]
+"verbal." = ["qual", "verbal"]
+"pass." = ["qual", "passive"]
+"masc." = ["gen", "m"]
+"fem." = ["gen", "f"]
+"mpl." = ["gen-number", "m", "pl"]
+"fpl." = ["gen-number", "f", "pl"]
+"ms." = ["gen-number", "m", "sg"]
+"fs." = ["gen-number", "f", "sg"]
+"S." = ["number", "sg"]
+"Plur." = ["number", "pl"]
+"Pl." = ["number", "pl"]
+"abst." = ["qual", "abstr"]
+"Pers." = ["kind", "person"]
+"rup." = ["kind", "rock"]
+"arbor." = ["kind", "tree"]
+"nom." = ["class", "noun"]
+"epith." = ["qual", "epithet"]
+"Po." = ["stem", "poel"]
+"Po‘l." = ["stem", "polel"]
+"Po’l." = ["stem", "polel"]
+"Po'l." = ["stem", "polel"]
+"Hithpo." = ["stem", "hithpoel"]
+"Hithpo‘l." = ["stem", "hithpolel"]
+"Hithpo’l." = ["stem", "hithpolel"]
+"Pol." = ["stem", "polel"]
+"Po‘lēl." = ["stem", "polel"]
+"Po‘lel." = ["stem", "polel"]
+"Hithpol." = ["stem", "hithpolel"]
+"Hithpōl." = ["stem", "hithpolel"]
+"Po‘lal." = ["stem", "polal"]
+"Pō‘lal." = ["stem", "polal"]
+"Pil." = ["stem", "pilel"]
+"Palp." = ["stem", "palpel"]
+"Polp." = ["stem", "polpal"]
+"Hothp." = ["stem", "hothpaal"]
+"Hithpa." = ["stem", "hithpael"]
+"Piel." = ["stem", "piel"]
+"Pual." = ["stem", "pual"]
+"Pu‘l." = ["stem", "pual"]
+"Nithp." = ["stem", "nithpael"]
+"Tiph." = ["stem", "tiphil"]
+"Ni." = ["stem", "niphal"]
+"Shaph." = ["stem", "shaphel"]
+"Ishtaph." = ["stem", "ishtaphel"]
+"Ithpe." = ["stem", "ithpeel"]
+"Ithpa." = ["stem", "ithpaal"]
+"Ethpō‘l." = ["stem", "ithpolel"]
+"Pa‘l." = ["stem", "pael"]
+"impf." = ["verbform", "imperfect"]
+"perf." = ["verbform", "perfect"]
+"pt." = ["verbform", "participle"]
+"ptcp." = ["verbform", "participle"]
+"inf." = ["verbform", "infinitive"]
+"Inf. cstr." = ["verbform", "infinitive.construct"]
+"Inf." = ["verbform", "infinitive"]
+"Denom." = ["qual", "denom"]
+"id." = ["label", "idem"]
+"cf." = ["label", "compare"]
+"ad." = ["text", "the start of ad fin., the rest of which isn't bold"]
+"N." = ["gloss"]
+"H." = ["text", "van der Hooght's edition, in a note on the text"]
+"mark of gen." = ["gloss"]
+"as an exclam." = ["gloss"]
+"lying." = ["gloss"]
+"make cakes." = ["gloss"]
+"of the 3rd ps. sing." = ["person-number", "3", "sg"]
+"v." = ["label", "see"]
+"et" = ["join"]
+"&" = ["join"]
+"or" = ["join"]
+
+# Misprints of a [bold_label] label in the digitization (a digit 1 for l,
+# ï for ‘, letters dropped or swapped): read as the label given, the text
+# left as printed, every instance listed in FIXES.md.
+[bold_label_typo]
+"Pie1" = "Pi."
+"Qa1" = "Qal"
+"Oal" = "Qal"
+"Poï1." = "Po‘l."
+"Poïle1" = "Po‘lēl."
+"Pō‘1." = "Pō‘l."
+"Poïel" = "Po‘ēl"
+"Poïlel" = "Po‘lēl."
+"Poïlel." = "Po‘lēl."
+"Poïlal." = "Po‘lal."
+"Piïlel" = "Pi‘lel"
+"Pilïel." = "Pi‘lel"
+"Hithpoïl." = "Hithpo‘l."
+"Hithpoïlel" = "Hithpō‘leēl"
+"Poï." = "Po‘."
+"Hithpo(el" = "Hithpo‘l."
+"Poō‘lal" = "Pō‘lal"
+"P ō‘êl" = "Po‘ēl"
+"Paul" = "Pual"
+"Hilph." = "Hiph."
+"Hiphp." = "Hiph."
+"denim." = "denom."
+"prop." = "prep."
+"perp." = "perf."
+"bn." = "n."
+"v.b." = "vb."
+"dmonstr." = "demonstr."
+"eipth." = "epith."
+"Pe‘ al‘ al" = "Pe‘al‘al"
+"Hitph." = "Hithp."
+"n.prm." = ["n.", "pr.", "m."]
+
+[bold_label_aramaic]
+"Hithpa." = ["stem", "hithpaal"]
+"Pō‘l." = ["stem", "polel"]
+
+# Hand-written corrections to Aquifer's text, for errors the audit
+# (audit.py) doesn't detect; its own corrections are in fixes.toml. Applied
+# to Aquifer's HTML before anything else reads it, these first: in sub-entry
+# `unit` (article id, dot, position in the article), the first `find`
+# becomes `replace`. A fix that no longer matches stops the build.
+
+[[fix]]
+unit = "BDB02065.0"
+find = "<esp. as=\"\" grouppage=\"\">188"
+replace = ""
+why = "markup: a garbled page marker (page 188) read as an <esp.> tag around the whole entry"
+
+[[fix]]
+unit = "BDB02065.0"
+find = "</esp.>"
+replace = ""
+why = "markup: the end of the same garbled page marker"
+
+[[fix]]
+unit = "BDB02644.0"
+find = "<abbr>[Str<span class=\"strongs-number\">2153</span>]</abbr> "
+replace = ""
+why = "Strong's number of the name Zilpah, put at its root"
+
+[[fix]]
+unit = "BDB02644.1"
+find = "<p class=\"p\">"
+replace = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">2153</span>]</abbr> "
+why = "Strong's number of the name Zilpah, put at its root"
+
+# Links of OpenScriptures' to a wrong word, not taken over: sub-entry = article.
+[no_link]
+"BDB03521.5" = "BDB06102" # OpenScriptures' ניא is a misread גיא, valley
+"BDB03976.0" = "BDB00620" # אמר, say; BDB names אדר
+"BDB04799.2" = "BDB04799" # להב, the same root
+"BDB05603.3" = "BDB08710" # קרה, happen; BDB names קרר
+"BDB08120.19" = "BDB08120" # צי for צן
+"BDB08804.0" = "BDB01983" # דאה, a bird, for ראה
+"BDB09622.4" = "BDB09622" # the word before it
+
+# Links of Aquifer's that a misread letter in the digitization led to the
+# wrong article: the word as it stands, the root meant, the right target.
+[[link]]
+unit = "BDB04980.7"
+word = "אבל"
+root = "אכל"
+to = "BDB00450"
+
+[[link]]
+unit = "BDB05117.4"
+word = "חוק"
+root = "צוק"
+to = "H6693"
+
+[[link]]
+unit = "BDB05549.4"
+word = "צור"
+root = "צוד"
+to = "BDB08048"
+
+[[link]]
+unit = "BDB05554.1"
+word = "נחה"
+root = "נצה"
+to = "H5327A"
+
+[[link]]
+unit = "BDB05554.11"
+word = "נחה"
+root = "נצה"
+to = "H5327A"
+
+[[link]]
+unit = "BDB05566.3"
+word = "חלל"
+root = "צלל"
+to = "BDB08169"
+
+[[link]]
+unit = "BDB05566.7"
+word = "חפה"
+root = "צפה"
+to = "H6822"
+
+[[link]]
+unit = "BDB05566.8"
+word = "חפן"
+root = "צפן"
+to = "BDB08293"
+
+[[link]]
+unit = "BDB05611.6"
+word = "מדה"
+root = "מרה"
+to = "BDB05633"
+
+[[link]]
+unit = "BDB05633.10"
+word = "רחץ"
+root = "רצץ"
+to = "BDB09276"
+
+[[link]]
+unit = "BDB08120.20"
+word = "חנק"
+root = "צנק"
+to = "BDB08238"
+
+[[link]]
+unit = "BDB08188.7"
+word = "חלל"
+root = "צלל"
+to = "BDB08169"
+
+[[link]]
+unit = "BDB08201.4"
+word = "חמם"
+root = "צמם"
+to = "BDB08206"
+
+[[link]]
+unit = "BDB08206.2"
+word = "חמם"
+root = "צמם"
+to = "BDB08206"
+
+[[link]]
+unit = "BDB08287.4"
+word = "חפה"
+root = "צפה"
+to = "H6822"
+
+[[link]]
+unit = "BDB08697.1"
+word = "קדא"
+root = "קרא"
+to = "BDB08697"
+
+[[link]]
+unit = "BDB09082.3"
+word = "רבך"
+root = "רכך"
+to = "H7401"
+
+[[link]]
+unit = "BDB09108.3"
+word = "דום"
+root = "רום"
+to = "H7311A"
+
+[[link]]
+unit = "BDB10313.2"
+word = "פער"
+root = "קער"
+to = "BDB08642"
+
+[[link]]
+unit = "BDB10640.20"
+word = "רחה"
+root = "רצה"
+to = "BDB09259"
+
+# Pieces of one sub-entry of BDB that Aquifer sets as sub-entries of their
+# own, under numbers of other words.
+[[join]]
+unit = "BDB07084.18"
+why = "II. of עַל, the preposition; filed under H834 and H3588 too, the words of עַל אֲשֶׁר and עַל כִּי"
+
+[[join]]
+unit = "BDB06430.1"
+why = "the Hiphil of סָבַב; filed under H4524, מֵסַב"
+
+[[join]]
+unit = "BDB06430.2"
+why = "the Hophal of סָבַב; filed under H4142, its participle"
+
+# Three verb-stem sections both digitizations leave out, put in from
+# OpenScriptures' abridged BDB, marked as abridged.
+
+[[fix]]
+unit = "BDB04465.0"
+find = "</span>) †.</p>"
+replace = "</span>) †. <b>Pi.</b> [<i>abridged</i>] <b>1. a.</b> <i>complete, bring to an end, finish,</i> a thing, task, work, etc. <b>b.</b> <i>complete</i> a period of time. <b>c.</b> <i>finish</i> doing a thing. <b>d.</b> <i>make an end, end.</i> <b>e.</b> <i>accomplish, fulfil, bring to pass.</i> <b>f.</b> <i>accomplish</i> in thought, <i>determine.</i> <b>2. a.</b> <i>put an end to, cause to cease.</i> <b>b.</b> <i>cause to fail, exhaust, use up, spend.</i> <b>c.</b> <i>destroy,</i> sts. <i>exterminate.</i></p>"
+why = "text left out: the Piel of כלה (abridged, from OpenScriptures)"
+
+[[fix]]
+unit = "BDB06337.0"
+find = "not elsewhere in this sense. †<b>Pi.</b>"
+replace = "not elsewhere in this sense. <b>Niph.</b> [<i>abridged</i>] <b>1.</b> <i>be lifted up.</i> <b>2.</b> refl. <i>lift oneself up</i> = <i>rise up,</i> of <span class=\"hebrew\">י׳</span>, to display power in judgment. <b>3.</b> <i>be borne, carried.</i> <b>4.</b> <i>be taken away, carried off.</i> †<b>Pi.</b>"
+why = "text left out: the Niphal of נשא (abridged, from OpenScriptures)"
+
+[[fix]]
+unit = "BDB02452.0"
+find = "Hence as denom.</p>"
+replace = "Hence as denom. <b>Hiph.</b> [<i>abridged</i>] and Caleb <i>stilled</i> the people.</p>"
+why = "text left out: the Hiphil of הס (abridged, from OpenScriptures)"
+
+# Verb-stem labels the digitization left unmarked.
+
+[[fix]]
+unit = "BDB00590.0"
+find = "(E). Hiph. <span"
+replace = "(E). <b>Hiph.</b> <span"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB00590.0"
+find = "</span>. Niph. <span"
+replace = "</span>. <b>Niph.</b> <span"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB06038.0"
+find = "</abbr> Niph. be sorry"
+replace = "</abbr> <b>Niph.</b> be sorry"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB06038.0"
+find = "(of horse));—Niph. <i>"
+replace = "(of horse));—<b>Niph.</b> <i>"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB10803.0"
+find = "</b> Pa. wear away"
+replace = "</b> <b>Pa.</b> wear away"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB10792.0"
+find = "</b> Pa. alarm"
+replace = "</b> <b>Pa.</b> alarm"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB00611.0"
+find = "</span>)—Qal. <abbr"
+replace = "</span>)—<b>Qal.</b> <abbr"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB00620.0"
+find = "</i>)—Qal <i>"
+replace = "</i>)—<b>Qal</b> <i>"
+why = "markup: a verb-stem label left unmarked"
+
+[[fix]]
+unit = "BDB07237.0"
+find = "deriv.);—Qal <i>"
+replace = "deriv.);—<b>Qal</b> <i>"
+why = "markup: a verb-stem label left unmarked"
+
+
+# An OpenScriptures entry the alignment paired with a neighbour.
+[[pair]]
+entry = "t.ab.aa"
+unit = "BDB08804.0"
+why = "ראה 'see', paired with the adjective after it"
+
+
+# BDB entries Aquifer's text lacks, with the text of OpenScriptures' BDB
+# (`entry`) in Aquifer's markup. Each follows the sub-entry `after` in the
+# printed order.
+[[added]]
+after = "BDB00830.6"
+entry = "a.fr.ah"
+html = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">747</span>]</abbr> <span class=\"hebrew\">אֲרִיסַי</span> <b>n.pr.m.</b> son of Haman <data class=\"bible-ref\" data-start-ref=\"17009009\" data-end-ref=\"17009009\">Est 9:9</data>.</p>"
+why = "Arisai, son of Haman"
+
+[[added]]
+after = "BDB03935.5"
+entry = "j.bn.ag"
+html = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">3210</span>]</abbr> <span class=\"hebrew\">יָלוֹן</span> <b>n.pr.m.</b> son of Ezra, <data class=\"bible-ref\" data-start-ref=\"13004017\" data-end-ref=\"13004017\">1 Ch 4:17</data>.</p>"
+why = "Jalon, son of Ezra"
+
+[[added]]
+after = "BDB04259.8"
+entry = "j.dz.aj"
+html = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">8290</span>]</abbr> <span class=\"hebrew\">שָׁרוֹנִי</span> <b>adj.gent.</b> <data class=\"bible-ref\" data-start-ref=\"13027029\" data-end-ref=\"13027029\">1 Ch 27:29</data>.</p>"
+why = "the Sharonite"
+
+[[added]]
+after = "BDB10841.1"
+entry = "xc.ad.ac"
+html = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">1519</span>]</abbr> <span class=\"hebrew\">גִּיחַ</span>, <span class=\"hebrew\">גּוּחַ</span> burst forth</p>"
+why = "Aramaic: to burst forth"
+
+[[added]]
+after = "BDB11422.1"
+entry = "xv.aa.ac"
+html = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">7598</span>]</abbr> <span class=\"hebrew\">שְׁאַלְתִּיאֵל</span> <b>n.pr.m.</b> (<i>I have asked</i> (him) <i>of God</i>);—first son of Jehoiachin and uncle of Zerubbabel; but Z.’s father <data class=\"bible-ref\" data-start-ref=\"15005002\" data-end-ref=\"15005002\">Ezr 5:2</data>.</p>"
+why = "Aramaic: Shealtiel"
+
+[[added]]
+after = "BDB11459.0"
+entry = "xv.as.ab"
+html = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">7984</span>]</abbr> <span class=\"hebrew\">שִׁלְטוֹן</span> <b>n.m.</b> a ruler; <data class=\"bible-ref\" data-start-ref=\"27003002\" data-end-ref=\"27003002\">Dn 3:2</data>, <data class=\"bible-ref\" data-start-ref=\"27003003\" data-end-ref=\"27003003\">3</data>.</p>"
+why = "Aramaic: ruler"
+
+[[added]]
+after = "BDB11491.1"
+entry = "xv.bg.ac"
+html = "<p class=\"p\"><abbr>[Str<span class=\"strongs-number\">8340</span>]</abbr> <span class=\"hebrew\">שֵׁשְׁבַּצַּר</span> <b>n.pr.m.</b> priest of Judah, leader of returning exiles</p>"
+why = "Aramaic: Sheshbazzar"

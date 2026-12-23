@@ -88,8 +88,8 @@ class DodsonTest(unittest.TestCase):
     def test_tei_is_the_modules_source(self):
         self.assertEqual(dict(module_entries(self.tei)), self.stored)
 
-    def test_module_md_lists_every_shared_gk_number(self):
-        md = (DODSON / "MODULE.md").read_text("utf-8")
+    def test_fixes_md_lists_every_shared_gk_number(self):
+        md = (DODSON / "FIXES.md").read_text("utf-8")
         for g in {g for g, _, _ in self.stats["shared_gk"]}:
             self.assertIn(f"| {g} |", md)
         for strong, head, _ in self.stats["headword_differs"]:

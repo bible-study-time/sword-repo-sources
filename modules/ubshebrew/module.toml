@@ -1,0 +1,206 @@
+# Build configuration for the UBS Dictionary of Biblical Hebrew.
+# Built by: python3 -m swordtools.build ubshebrew   (see the repository README)
+
+[module]
+name = "UBSHebrew"
+conf_file = "ubshebrew.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/ubshebrew/ubshebrew"
+tei = "ubshebrew.tei.xml"
+
+# The conf fields after ModDrv/DataPath (which come from [module]), in order.
+# A list value repeats the key.
+[conf]
+Description = "UBS Dictionary of Biblical Hebrew"
+Abbreviation = "UBSHebrew"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+Feature = ["HebrewDef"]
+Version = "0.9.3.1"
+"History_0.9.3.1" = "Each comment is marked as a note of its own and each meaning's Scripture references as its list of occurrences; related words are linked under their other spellings too; Strong's numbers with a homograph letter are marked as UBS's own; a plain number that also has lettered entries shows them all; the short name has no space (2026-12-23)."
+"History_0.9.3" = "First release (2026-10-07): the English UBS Dictionary of Biblical Hebrew 0.9.3 (Hebrew and Aramaic), keyed by Strong's number, with every meaning's semantic domains, gloss, definition and Scripture references, and the dictionary's notes. Every field is tagged in TEI with its normalized value (domain codes, verb stems and forms, part-of-speech codes, nested sub-meanings, related words linked by relation, notes as footnotes)."
+MinimumVersion = "1.5.11"
+# The verse numbering of the references (a dictionary is not keyed by verse,
+# so most front ends ignore this; it tells a reader which Bible to map from).
+Versification = "Leningrad"
+LCSH = "Hebrew language--Dictionaries--English."
+DistributionLicense = "Creative Commons: BY-SA 4.0"
+TextSource = "https://github.com/ubsicap/ubs-open-license"
+About = """
+UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies. Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (creativecommons.org/licenses/by-sa/4.0). Version 0.9.3; the dictionary is still in progress and covers about 99% of the words of the Old Testament.
+
+Each entry gives the headword, part of speech and Strong's number, then each meaning: its semantic domains, verb stems, gloss, definition, synonyms and antonyms, and every Old Testament reference, in Hebrew verse numbering (which differs from English Bibles in places, e.g. Psalm titles, Joel 3-4, Malachi 3-4). Notes on textual questions follow, with the versions they cite abbreviated (MT, LXX, NIV, NJPS...). Entries are keyed by Strong's number (H0001; Aramaic words too); a lettered number (H2148A) and the plain number both lead to the entry, and a number shared by several entries shows them all. UBS's lettering is its own and doesn't always match other lexicons'. Every entry also has a key of its own, SDBH and its UBS number (SDBH000001), which is how entries without a Strong's number are found. The number also works as five digits (00001), the form CrossWire's Strong's lexicons use; the entry is stored there, and its other keys are links to it, which SWORD 1.9 front ends show as link text rather than following (JSword front ends such as AndBible follow them).
+
+Built by the Bible Study Time project (study-app-data) from github.com/ubsicap/ubs-open-license. This module, our merge work included, is licensed CC BY-SA 4.0.
+"""
+
+# The pinned input, fetched from its commit URL at build time (too large to
+# commit; see swordtools/sources.py). The build checks its sha256.
+[[sources]]
+file = "UBSHebrewDic-v0.9.3-en.JSON"
+fetch = true
+url = "https://raw.githubusercontent.com/ubsicap/ubs-open-license/33dcc8c671511151551804e073f1d461bc5d5b1a/dictionaries/hebrew/JSON/UBSHebrewDic-v0.9.3-en.JSON"
+sha256 = "3ed1758438762b4fc5db311d1e75720c82ee70b871e09d9caed30d4c64138be8"
+
+# The dictionary's part-of-speech labels ("" = none shown). A label missing
+# here stops the build.
+# Each label is [spelled out, code]: the text shown in <pos>, and its
+# normalized value in pos@norm: part-of-speech codes separated by spaces
+# (verb noun adj adv prep conj part intj num art name pron neg inter), each
+# with dotted features: gender (.m .f .n .c, or .mf .mn .fn for either),
+# number (.pl .du), the pronoun's kind (pron.dem .indf .int .pers .poss
+# .recp .rel .refl), a preposition's case (prep.gen, prep.gen-acc), and
+# loan.arc for an Aramaic loanword, with.inf for a verb followed by an
+# infinitive.
+[part_of_speech]
+"" = ["", ""]
+"verb" = ["verb", "verb"]
+"noun" = ["noun", "noun"]
+"noun m" = ["masculine noun", "noun.m"]
+"noun f" = ["feminine noun", "noun.f"]
+"noun c" = ["noun, masculine or feminine", "noun.c"]
+"noun m pl" = ["masculine noun, plural", "noun.m.pl"]
+"noun f pl" = ["feminine noun, plural", "noun.f.pl"]
+"noun m du" = ["masculine noun, dual", "noun.m.du"]
+"name" = ["proper name", "name"]
+"adj" = ["adjective", "adj"]
+"adv" = ["adverb", "adv"]
+"conj" = ["conjunction", "conj"]
+"prep" = ["preposition", "prep"]
+"intj" = ["interjection", "intj"]
+"inter" = ["interrogative", "inter"]
+"inter.pron" = ["interrogative pronoun", "pron.int"]
+"dem.pron" = ["demonstrative pronoun", "pron.dem"]
+"pers.pron" = ["personal pronoun", "pron.pers"]
+"neg" = ["negative", "neg"]
+
+# The words of a meaning's forms (LEXForms: "verb qal", "verb hif ptc.act",
+# "noun m pl"), each [element, code]: pos (part of speech, the codes of
+# [part_of_speech]), stem (gram type="stem"; the same stem names as BDB),
+# gen, number, verbform (gram type="verbform") or state (gram type="state").
+# A word missing here stops the build.
+[form_token]
+"verb" = ["pos", "verb"]
+"noun" = ["pos", "noun"]
+"adj" = ["pos", "adj"]
+"prep" = ["pos", "prep"]
+"qal" = ["stem", "qal"]
+"qal.pass" = ["stem", "qal-passive"]
+"nif" = ["stem", "niphal"]
+"pi" = ["stem", "piel"]
+"pu'al" = ["stem", "pual"]
+"hif" = ["stem", "hiphil"]
+"hof" = ["stem", "hophal"]
+"hit" = ["stem", "hithpael"]
+"hishtaf'al" = ["stem", "hishtaphel"]
+"po'el" = ["stem", "poel"]
+"po'al" = ["stem", "poal"]
+"hitpo'el" = ["stem", "hithpoel"]
+"hotpa'al" = ["stem", "hothpaal"]
+"tif'al" = ["stem", "tiphil"]
+"nitp" = ["stem", "nithpael"]
+# Aramaic stems
+"pe'al" = ["stem", "peal"]
+"pe'il" = ["stem", "peil"]
+"pa" = ["stem", "pael"]
+"haf'el" = ["stem", "haphel"]
+"af'el" = ["stem", "aphel"]
+"shaf'el" = ["stem", "shaphel"]
+"hitpe'el" = ["stem", "hithpeel"]
+"hitpa'al" = ["stem", "hithpaal"]
+"etpe'el" = ["stem", "ithpeel"]
+"etpa''al" = ["stem", "ithpaal"]
+"m" = ["gen", "m"]
+"f" = ["gen", "f"]
+"c" = ["gen", "c"]
+"sg" = ["number", "sg"]
+"pl" = ["number", "pl"]
+"du" = ["number", "du"]
+"ptc.act" = ["verbform", "participle.active"]
+"ptc.pass" = ["verbform", "participle.passive"]
+"inf.abs" = ["verbform", "infinitive.absolute"]
+"inf.cs" = ["verbform", "infinitive.construct"]
+"imp" = ["verbform", "imperative"]
+"abs" = ["state", "absolute"]
+
+# The text and version abbreviations of {A:} codes, kept as written. From
+# the dictionary's README, and (marked) ones the README doesn't list. An
+# abbreviation missing here stops the build.
+[abbreviation]
+MT = "Masoretic Text"
+MT-K = "Masoretic Text, Ketiv"
+MT-Q = "Masoretic Text, Qere"
+LXX = "Septuagint"
+RSV = "Revised Standard Version (1952)"
+NIV = "New International Version (1984)"
+NJPS = "New Jewish Publication Society Version (1985)"
+NJB = "New Jerusalem Bible (1985)"
+NRSV = "New Revised Standard Version (1989)"
+REB = "Revised English Bible (1989)"
+GNT = "Good News Translation (1992)"
+CEV = "Contemporary English Version"
+HALOT = "Hebrew and Aramaic Lexicon of the Old Testament (Koehler-Baumgartner)"
+DCH = "Dictionary of Classical Hebrew (Clines)"
+FAUNA = "Ted Hope: All Creatures Great and Small"
+# Not in the README:
+ABD = "Anchor Bible Dictionary (the README lists AYBD)"
+ABYD = "Anchor Yale Bible Dictionary (the README's AYBD)"
+BCE = "before the Common Era"
+BHS = "Biblia Hebraica Stuttgartensia"
+ESV = "English Standard Version"
+HOTTP = "Hebrew Old Testament Text Project (UBS)"
+Hope = "Ted Hope (see FAUNA)"
+KJV = "King James Version"
+NIDB = "New Interpreter's Dictionary of the Bible"
+OG = "Old Greek"
+TOB = "Traduction oecuménique de la Bible"
+Wildberger = "Hans Wildberger (commentary on Isaiah)"
+
+# Links ({L:} codes) whose target isn't a headword or alternate headword:
+# the headword of the entry meant, or "" to keep the link's text without a
+# link. Every link the merge can't resolve must be listed (the build stops
+# otherwise), and every entry here must be used.
+[link_target]
+# Spelling slips in the link: the entry meant is clear.
+"לַעְַנָה" = "לַעֲנָה"           # wormwood: a stray sheva
+"שְׁאֹֹול" = "שְׁאֹול"           # Sheol ("realm of the dead"): a doubled holam
+"חָג" = "חַג"                  # religious festival: qamets for patah
+"גָּן" = "גַּן"                  # garden: qamets for patah
+"חֶרְמֵשׂ" = "חֶרְמֵשׁ"            # sickle: sin for shin
+"יִשְׁרְאֵלִי" = "יִשְׂרְאֵלִי"      # Israelite: shin for sin
+"בֵּית־אַשְׁבֵּעַ" = "בֵּית אַשְׁבֵּעַ"  # Beth-Ashbea: maqaf for space
+"טָבְאֵל" = "טָֽבְאֵל"            # Tabeel (Ezra 4:7), not Tabeal (Isa 7:6, טָֽבְאַל)
+# Places the dictionary treats as a meaning of another entry.
+"יָם־הַמֶּלַח" = "יָם"           # Salt Sea, Dead Sea: a meaning of יָם
+"גֵּי בֶן־הִנֹּם" = "גֵּיא בֶן־הִנֹּם"  # Valley of (the son of) Hinnom
+"גֵּי בְנֵי־הִנֹּם" = "גֵּיא בֶן־הִנֹּם"
+"גֵּיא חֲרָשִׁים" = "גַּיְא"         # Ge-Harashim: a meaning of גַּיְא
+"גֹּרֶן נָכֹון" = "גֹּרֶן"           # threshing floor of Nacon: a meaning of גֹּרֶן
+# Words the dictionary has no entry for (prepositions, particles, the roots
+# of proposed readings in textual notes): the text stays, unlinked.
+"אֶל" = ""     # the preposition
+"עַל" = ""     # the preposition
+"עִם" = ""     # the preposition
+"אַל" = ""     # the negative particle (a reading BDB and HALOT propose)
+"כֹּל" = ""     # all
+"הלה" = ""     # a proposed root, "grown weak" (Job 6:10 note under חלל)
+"רטט" = ""     # a proposed root, "a scare" (note under ירט)
+"יקב" = ""     # a proposed verb, "to cheat" (note under קבע), not the noun יֶקֶב
+"שׁוא" = ""     # a proposed root for the ketiv of Ps 55:16 (note under ישׁימות)
+
+# Strong's numbers corrected: entry key -> the source's codes ("was"), the
+# codes used, and why.
+[strong_codes]
+SDBH003058 = { was = ["H3342", "2062"], codes = ["H3342+H2062"], why = "יֶקֶב־זְאֵב (winepress of Zeeb): 2062 lacks its H; the name is יֶקֶב H3342 plus זְאֵב H2062, written as the dictionary writes its other compound names." }
+SDBH006317 = { was = ["6859"], codes = ["H6859"], why = "צְפַתָה: the number lacks its H (Strong's H6859 is צְפַתָה)." }
+
+# Corrections to the source text: in entry `entry`, `old` (which must occur
+# exactly once in it) becomes `new`. Each says why.
+[[fix]]
+entry = "SDBH000961"
+field = "LEXCoordinates"
+old = "Names of Locations"
+new = ""
+why = "בֵּית לֶחֶם, meaning 2: a domain name stands in the coordinates field (removed)."

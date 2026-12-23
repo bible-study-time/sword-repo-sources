@@ -11,7 +11,7 @@ class PublishTest(unittest.TestCase):
         self.assertLessEqual(set(self.lists["stable"]), set(self.lists["beta"]))
 
     def test_modules_held_back_are_on_no_branch(self):
-        self.assertFalse({"BDB", "UBSGreek", "UBSHebrew"} & {*self.lists["stable"], *self.lists["beta"]})
+        self.assertFalse({"TAHOT", "TAGNT"} & {*self.lists["stable"], *self.lists["beta"]})
 
     def test_a_branch_lists_and_holds_its_modules(self):
         files = branch_files(["Dodson"])

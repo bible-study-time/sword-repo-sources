@@ -1,5 +1,8 @@
 # GFSFonts
 
+Fonts for polytonic Greek and for Cyrillic. Packaged as a SWORD module, they
+can be offered as a download by a reader app instead of being built into it.
+
 An extension pack (`Category=Bible Study Time`, `ExtensionType=Fonts`; the
 format is described in `swordtools/extension.py`).
 

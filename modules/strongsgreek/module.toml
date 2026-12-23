@@ -1,0 +1,486 @@
+# Build configuration for Strong's Greek dictionary.
+# Built by: python3 -m swordtools.build strongsgreek   (see the repository README)
+
+[module]
+name = "StrongsGreek"
+conf_file = "strongsgreek.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/strongsgreek/strongsgreek"
+tei = "strongsgreek.tei.xml"
+# Offered from the public repository only (publish.toml), not in repo/.
+in_repo = false
+
+[conf]
+Description = "Strong's Greek Dictionary"
+Abbreviation = "StrongG"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+Feature = ["GreekDef"]
+Version = "2.1.0"
+"History_2.1.0" = "First release of this edition (numbered after CrossWire's StrongsGreek 2.0): every Greek word in Greek script, from Ulrik Petersen's corrected XML edition; definition, derivation and KJV renderings marked apart, about 150 definitions cut in the wrong place put right, and misprints corrected."
+MinimumVersion = "1.5.11"
+LCSH = "Greek language, Biblical--Dictionaries--English."
+DistributionLicense = "Public Domain"
+TextSource = "https://github.com/openscriptures/strongs"
+About = """
+A Concise Dictionary of the Words in the Greek Testament, by James Strong (1890): every word of the Greek New Testament by its Strong's number, with its transliteration and pronunciation, a short definition, its derivation and the words the King James Version translates it with.
+
+Signs in the KJV renderings, as Strong explains them: × (multiplication) marks a rendering that results from an idiom peculiar to the Greek; + (addition) marks a rendering in which one or more Greek words are joined with this one; brackets hold words or syllables that some of the renderings add.
+
+The electronic text was made by Michael Grier (1996); Ulrik Petersen put the Greek in Greek script, corrected it and marked the fields (version 1.4, 2007: "Public Domain -- Copy Freely"), kept by the Open Scriptures project. This edition marks the parts of an entry, puts back about 150 definitions that the electronic text cut in the wrong place, links every number, and corrects misprints; each correction is listed with the module's source.
+
+Built by the Bible Study Time project (study-app-data).
+"""
+
+# Fetched, not committed: the committed TEI is the same text.
+[[sources]]
+file = "strongsgreek.xml"
+url = "https://raw.githubusercontent.com/openscriptures/strongs/0acd2f251c2d35ff8db2dece4e0593979d3ac223/greek/StrongsGreekDictionaryXML_1.4/strongsgreek.xml"
+sha256 = "df928f01b37632f8af9f16289ce58d10b958014cb5dbd1e1ea715a8d311a0625"
+fetch = true
+
+# Where the definition starts, for entries whose fields the source cuts
+# elsewhere: the text from here on is the definition, all before it the
+# derivation. (An entry cut inside a bracket whose rest is followed by a
+# semicolon needs no line here: the merge joins the bracket again.)
+[definition_starts]
+# The source gives no definition: it stands in the derivation.
+"00302" = "denoting a supposition"
+"00687" = "denoting an interrogation"
+"00814" = "irregularly"
+"00976" = "properly, the inner bark"
+"01065" = "a primary particle of emphasis"
+"01122" = "a writer"
+"01473" = "I (only expressed"
+"01682" = "my God"
+"01848" = "a variation of"
+"02048" = "lonesome"
+"02063" = "red, i.e."
+"02073" = "the eve ("
+"02289" = "to kill"
+"02366" = "a storm"
+"02537" = "new ("
+"02570" = "properly, beautiful"
+"03718" = "to make a straight cut"
+"05184" = "Tyrus"
+"05333" = "the same as"
+# Its beginning stands in the derivation.
+"01537" = "from, out (of place"
+"02316" = "a deity"
+"02919" = "properly, to distinguish"
+"02983" = "to take (in very many"
+"03708" = "properly, to stare at"
+"03741" = "properly, right"
+"04486" = 'to "break,"'
+"05384" = "properly, dear"
+# It starts with the end of the derivation.
+"00032" = "a messenger"
+"00077" = "costless"
+"00097" = "undeceitful"
+"01156" = "a loan"
+"01163" = "it is (was, etc.) necessary"
+"01380" = "to think"
+"01418" = "hard, i.e."
+"01492" = "properly, to see"
+"01646" = "least (in size"
+"02068" = "to eat (usually"
+"02358" = "to make an acclamatory"
+"02359" = "hair"
+"02521" = "to sit down"
+"02524" = "to lower"
+"02528" = "to equip"
+"02530" = "according to which"
+"03468" = "a mole ("
+"03674" = "at the same place"
+"03693" = "from the rear"
+"03972" = "Paulus"
+"04251" = "Priska"
+"04280" = "to say already"
+"04434" = "a beggar"
+"04563" = "to sweep"
+"04970" = "vehemently"
+"05086" = "Tiberius"
+"05118" = "so vast"
+"05143" = "to run or walk"
+"05176" = "to gnaw"
+"05177" = "properly, to affect"
+"05352" = "autumnal"
+"05445" = "a mass of dough"
+"05494" = "a storm"
+"05501" = "more evil"
+
+# Numbers in the text that name another entry, but aren't marked as links.
+# One with a leading zero is a Hebrew number, as the source writes them.
+[unmarked_numbers]
+"01548" = ["1547"]
+"02306" = ["1491"]
+"02705" = ["2596", "5368"]
+"02799" = ["1145"]
+"02866" = ["2865"]
+"03318" = ["0763"]
+"03741" = ["1342"]
+"04041" = ["4012"]
+"04337" = ["3563"]
+"04428" = ["4429"]
+"04556" = ["3037"]
+"04623" = ["2974"]
+"04927" = ["3674"]
+"05107" = ["5104"]
+"05112" = ["5111"]
+"05333" = ["5332"]
+"05494" = ["5490"]
+"05521" = ["5514"]
+
+# Numbers that are only numbers: persons of the verb, hours, letters of the
+# alphabet, numerals.
+[plain_numbers]
+"01163" = ["3"]
+"01526" = ["3"]
+"02250" = ["24"]
+"05516" = ["22", "14", "5", "6", "600", "60", "666"]
+
+# Misspelled words: as the source has them, and corrected.
+[misspellings]
+"00107" = {"Azorigin" = "Azor."}
+"00408" = {"Adronicus" = "Andronicus"}
+"00682" = {"Collosæ" = "Colossæ"}
+"00789" = {"MInor" = "Minor"}
+"00961" = {"Berœoean" = "Berœan"}
+"01340" = {"asservate" = "asseverate"}
+"01347" = {"aquittal" = "acquittal"}
+"02192" = {"contiuity" = "contiguity"}
+"02266" = {"Heodian" = "Herodian"}
+"02854" = {"prob" = "probably"}
+"02983" = {"use" = "used"}
+"03406" = {"renumerator" = "remunerator"}
+"03683" = {"Onespiphorus" = "Onesiphorus"}
+"03803" = {"statagem" = "stratagem"}
+"03907" = {"obervation" = "observation"}
+"03922" = {"steathily" = "stealthily"}
+"03982" = {"conflent" = "confident"}
+"04266" = {"previousy" = "previously"}
+"04293" = {"anounce" = "announce"}
+"04682" = {"convluse" = "convulse"}
+"04770" = {"certin" = "certain"}
+"04891" = {"spirtually" = "spiritually"}
+"04945" = {"comspiracy" = "conspiracy"}
+"05012" = {"loneliness" = "lowliness"}
+"05235" = {"beyod" = "beyond"}
+"05480" = {"scupltured" = "sculptured"}
+"05561" = {"county" = "country"}
+"05570" = {"pracher" = "preacher"}
+# "part." taken for the abbreviation and written out.
+"00206" = {"participle" = "part."}
+"03307" = {"participle" = "part."}
+"04009" = {"participle" = "part."}
+
+# Corrections to the source's text, by entry; line breaks count as spaces.
+# -- wrong numbers, as the older plain-text edition (greek/strongsgreek.dat) has them
+
+[[fixes]]
+strong = "00025"
+was = '<strongsref language="GREEK" strongs="5689"/>'
+now = '<strongsref language="HEBREW" strongs="05689"/>'
+why = "a Hebrew number"
+
+[[fixes]]
+strong = "00137"
+was = '<strongsref language="GREEK" strongs="5869"/>'
+now = '<strongsref language="HEBREW" strongs="05869"/>'
+why = "a Hebrew number"
+
+[[fixes]]
+strong = "03304"
+was = '<strongsref language="GREEK" strongs="3203"/>'
+now = '<strongsref language="GREEK" strongs="3303"/>'
+why = "3203 isn't used"
+
+[[fixes]]
+strong = "03305"
+was = '<strongsref language="GREEK" strongs="3203"/>'
+now = '<strongsref language="GREEK" strongs="3303"/>'
+why = "3203 isn't used"
+
+[[fixes]]
+strong = "03642"
+was = '<strongsref language="GREEK" strongs="6590"/>'
+now = '<strongsref language="GREEK" strongs="5590"/>'
+why = "there is no 6590"
+
+[[fixes]]
+strong = "04460"
+was = '<strongsref language="GREEK" strongs="7343"/>'
+now = '<strongsref language="HEBREW" strongs="07343"/>'
+why = "languages exchanged: a Hebrew number"
+
+[[fixes]]
+strong = "04460"
+was = '<strongsref language="HEBREW" strongs="04477"/>'
+now = '<strongsref language="GREEK" strongs="4477"/>'
+why = "languages exchanged: a Greek number"
+
+# -- brackets
+
+[[fixes]]
+strong = "00123"
+was = 'in the sense of the sea;'
+now = 'in the sense of the sea);'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "00846"
+was = '(self-), the) same, ((him-, my-, thy- )self'
+now = '(self-), (the) same, (him-, my-, thy-)self'
+why = "bracket misplaced"
+
+[[fixes]]
+strong = "00852"
+was = 'non-apparent)'
+now = 'non-apparent'
+why = "bracket never opened"
+
+[[fixes]]
+strong = "01744"
+was = '<strongsref language="GREEK" strongs="1746"/>) on'
+now = '<strongsref language="GREEK" strongs="1746"/>)) on'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "02537"
+was = 'with respect to age'
+now = 'with respect to age)'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "02819"
+was = 'for the purpose;'
+now = 'for the purpose);'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "02858"
+was = 'a Colossæan, (i.e.'
+now = 'a Colossæan, i.e.'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "03123"
+was = 'in a greater degree))'
+now = 'in a greater degree)'
+why = "bracket closed twice"
+
+[[fixes]]
+strong = "03132"
+was = 'pretense of foretelling'
+now = 'pretense of foretelling)'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "03326"
+was = '<strongsref language="GREEK" strongs="4862"/>)'
+now = '<strongsref language="GREEK" strongs="4862"/>'
+why = "bracket never opened"
+
+[[fixes]]
+strong = "03779"
+was = '(before a vowel'
+now = '(before a vowel)'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "03844"
+was = '(on account of)'
+now = '(on account of))'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "04092"
+was = '; which occurs only'
+now = ' (which occurs only'
+why = "bracket never opened"
+
+[[fixes]]
+strong = "04434"
+was = '(to crouch);'
+now = '(to crouch;'
+why = "bracket closed too early"
+
+[[fixes]]
+strong = "04553"
+was = 'wicker-work'
+now = 'wicker-work)'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "04706"
+was = 'more earnestly than others)'
+now = 'more earnestly (than others)'
+why = "bracket never opened"
+
+[[fixes]]
+strong = "05012"
+was = 'humility (of mind,'
+now = 'humility (of mind),'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05048"
+was = 'make) perfect'
+now = '(make) perfect'
+why = "bracket never opened"
+
+[[fixes]]
+strong = "05104"
+was = 'etc.</kjv_def>)'
+now = 'etc.)</kjv_def>'
+why = "the bracket's end left outside"
+
+[[fixes]]
+strong = "05177"
+was = 'in certain tenses;'
+now = 'in certain tenses);'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05180"
+was = 'an accidental collision)'
+now = 'an accidental collision'
+why = "bracket never opened"
+
+[[fixes]]
+strong = "05225"
+was = 'a principal (verb)'
+now = 'a principal (verb))'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05259"
+was = '(below) or time'
+now = '(below)) or time'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05273"
+was = '("hypocrite"'
+now = '("hypocrite")'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05342"
+was = '''<pronunciation strongs="en-eng'-ko"/>;'''
+now = '''<pronunciation strongs="en-eng'-ko"/>);'''
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05506"
+was = 'i.e. colonel'
+now = 'i.e. colonel)'
+why = "bracket never closed"
+
+[[fixes]]
+strong = "05525"
+was = '("choir"'
+now = '("choir")'
+why = "bracket never closed"
+
+# -- parts in the wrong field, and text that doesn't belong
+
+[[fixes]]
+strong = "01511"
+was = '.</kjv_def> come, is, X lust after, X please well, there is, to be, was.'
+now = ', come, is, X lust after, X please well, there is, to be, was.</kjv_def>'
+why = "the KJV renderings go on after their field"
+
+[[fixes]]
+strong = "02022"
+was = '<strongs_def> </strongs_def><kjv_def>--to pour upon:--'
+now = '<strongs_def>to pour upon</strongs_def><kjv_def>:--'
+why = "the definition stands with the KJV renderings"
+
+[[fixes]]
+strong = "02384"
+was = '</strongs_def><kjv_def>:--also an Israelite:--'
+now = '; also an Israelite</strongs_def><kjv_def>:--'
+why = "the definition's end stands with the KJV renderings"
+
+[[fixes]]
+strong = "03354"
+was = '</strongs_def><kjv_def>:--figuratively, to estimate:--'
+now = '; figuratively, to estimate</strongs_def><kjv_def>:--'
+why = "the definition's end stands with the KJV renderings"
+
+[[fixes]]
+strong = "04324"
+was = '</kjv_def>e. threaten further.'
+now = 'e. threaten further.</kjv_def>'
+why = "the KJV renderings go on after their field"
+
+[[fixes]]
+strong = "04452"
+was = ' See <strongsref language="GREEK" strongs="3369"/>, <strongsref language="GREEK" strongs="3380"/>, <strongsref language="GREEK" strongs="3764"/>, <strongsref language="GREEK" strongs="3768"/>, <strongsref language="GREEK" strongs="4455"/>.</strongs_def>'
+now = '</strongs_def> See <strongsref language="GREEK" strongs="3369"/>, <strongsref language="GREEK" strongs="3380"/>, <strongsref language="GREEK" strongs="3764"/>, <strongsref language="GREEK" strongs="3768"/>, <strongsref language="GREEK" strongs="4455"/>.'
+why = "the remark stands in the definition"
+
+[[fixes]]
+strong = "03179"
+was = 'UP9875: LEXEME NOT FOUND FOR STRONGS 3179 lemma_no 1'
+now = '<greek BETA="MEQISTA/NW" unicode="μεθιστάνω" translit="methistánō"/>'
+why = "an error message in the place of the word"
+
+[[fixes]]
+strong = "03378"
+was = '<pronunciation strongs="ouk"/> may ook'
+now = '<pronunciation strongs="may ook"/>'
+why = "half the pronunciation left outside its element"
+
+[[fixes]]
+strong = "03381"
+was = '<pronunciation strongs="may tis"/>'
+now = '<pronunciation strongs="may pos"/>'
+why = "the pronunciation of 3387's μή τις"
+
+[[fixes]]
+strong = "03372"
+was = 'length (literally or figuratively) length. </strongs_def>'
+now = 'length (literally or figuratively)</strongs_def><kjv_def>:--length.</kjv_def>'
+why = "the KJV rendering stands in the definition"
+
+[[fixes]]
+strong = "00259"
+was = 'capture, be taken. </strongs_def>'
+now = 'capture</strongs_def><kjv_def>:--be taken.</kjv_def>'
+why = "the KJV rendering stands in the definition"
+
+[[fixes]]
+strong = "03741"
+was = '</kjv_def> 342'
+now = '</kjv_def>'
+why = "a stray number"
+
+# -- punctuation
+
+[[fixes]]
+strong = "01122"
+was = '<strongsref language="GREEK" strongs="1121"/>. a writer'
+now = '<strongsref language="GREEK" strongs="1121"/>; a writer'
+why = "full stop for semicolon"
+
+[[fixes]]
+strong = "01567"
+was = '(figuratively)investigate'
+now = '(figuratively) investigate'
+why = "missing space"
+
+[[fixes]]
+strong = "03475"
+was = 'of Hebrew origin; ('
+now = 'of Hebrew origin ('
+why = "semicolon too many"
+
+[[fixes]]
+strong = "04257"
+was = 'already,i.e.'
+now = 'already, i.e.'
+why = "missing space"

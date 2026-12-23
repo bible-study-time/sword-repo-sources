@@ -11,7 +11,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from swordtools.build import MODULES, is_extension, load_config
+from swordtools.build import MODULES, committed_files, is_extension, load_config
 from swordtools.zld import read_zld
 
 REPO = Path(__file__).resolve().parent.parent / "repo"
@@ -32,12 +32,18 @@ class SwordToolsTest(unittest.TestCase):
         for d in sorted(p.parent for p in MODULES.glob("*/module.toml")):
             config = load_config(d)
             if is_extension(config) or config["module"].get("draft"):
-                continue  # test_sword_lists_extension_packs; a draft isn't in repo/
+                continue  # test_sword_lists_extension_packs; a draft's text isn't committed
             m = config["module"]
             with self.subTest(module=m["name"]), tempfile.TemporaryDirectory() as home:
-                with zipfile.ZipFile(REPO / "zip" / f"{m['name']}.zip") as z:
-                    z.extractall(home)
-                    files = {ext: z.read(f"{m['data_path']}.{ext}") for ext in ("idx", "dat", "zdx", "zdt")}
+                if m.get("in_repo", True):
+                    with zipfile.ZipFile(REPO / "zip" / f"{m['name']}.zip") as z:
+                        files = {n: z.read(n) for n in z.namelist()}
+                else:
+                    files = committed_files(d)
+                for name, data in files.items():
+                    (Path(home) / name).parent.mkdir(parents=True, exist_ok=True)
+                    (Path(home) / name).write_bytes(data)
+                files = {ext: files[f"{m['data_path']}.{ext}"] for ext in ("idx", "dat", "zdx", "zdt")}
                 out = subprocess.run(["mod2imp", m["name"]], env={**os.environ, "SWORD_PATH": home},
                                      capture_output=True, text=True, check=True, timeout=600).stdout
                 expected = dict(read_zld(files))

@@ -1,5 +1,9 @@
 # SBLFonts
 
+The Society of Biblical Literature's fonts for Hebrew, Greek and Latin text.
+Packaged as a SWORD module, they can be offered as a download by a reader app
+instead of being built into it; their licence asks that they stay unaltered.
+
 An extension pack (`Category=Bible Study Time`, `ExtensionType=Fonts`; the
 format is described in `swordtools/extension.py`): SBL Hebrew, SBL Greek and
 SBL BibLit (Latin, Greek and Hebrew in one font), carried byte for byte.

@@ -1,5 +1,8 @@
 # EssentialEnglishFonts
 
+Twelve fonts for reading English text. Packaged as a SWORD module, they can be
+offered as a download by a reader app instead of being built into it.
+
 An extension pack (`Category=Bible Study Time`, `ExtensionType=Fonts`; the
 format is described in `swordtools/extension.py`): Merriweather, Roboto Serif, Noto Serif, Roboto Flex, Source Serif 4, Noto Sans, Andika, Source Sans 3, Asap, Mona Sans, Georama and IBM Plex Sans.
 

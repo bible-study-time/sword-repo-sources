@@ -1,10 +1,17 @@
 # Which modules each branch of the published repository offers
 # (github.com/bible-study-time/sword-repo).
 stable = ["Dodson"]
-beta = ["Dodson", "EssentialEnglishFonts", "CulmusFonts", "SBLFonts", "GFSFonts", "LSJ"]
+beta = ["Dodson", "EssentialEnglishFonts", "CulmusFonts", "SBLFonts", "GFSFonts", "LSJ", "AbbottSmithSTEP", "StrongsGreek", "StrongsHebrew", "BDB", "UBSGreek", "UBSHebrew"]
 
 [module_files]
+AbbottSmithSTEP = ["tests/test_abbottsmith.py"]
+BDB = ["tests/test_bdb.py", "tests/test_bdb_audit.py"]
 Dodson = ["tests/test_dodson.py"]
+LSJ = ["tests/test_lsj.py"]
+StrongsGreek = ["tests/test_strongsgreek.py"]
+StrongsHebrew = ["tests/test_strongshebrew.py"]
+UBSGreek = ["modules/ubs.py", "tests/test_ubs.py"]
+UBSHebrew = ["modules/ubs.py", "tests/test_ubs.py"]
 
 [private]
 files = []

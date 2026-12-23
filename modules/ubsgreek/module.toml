@@ -1,0 +1,136 @@
+# Build configuration for the UBS Dictionary of New Testament Greek.
+# Built by: python3 -m swordtools.build ubsgreek   (see the repository README)
+
+[module]
+name = "UBSGreek"
+conf_file = "ubsgreek.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/ubsgreek/ubsgreek"
+tei = "ubsgreek.tei.xml"
+
+# The conf fields after ModDrv/DataPath (which come from [module]), in order.
+# A list value repeats the key.
+[conf]
+Description = "UBS Dictionary of New Testament Greek"
+Abbreviation = "UBSGreek"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+Feature = ["GreekDef"]
+Version = "1.0.0.1"
+"History_1.0.0.1" = "Each comment is marked as a note of its own and each meaning's Scripture references as its list of occurrences; related words are linked under their other spellings too; Strong's numbers with a homograph letter are marked as UBS's own; a plain number that also has lettered entries shows them all; what an inflected form is (aor., inf.) is a label before it, and a comment's paragraphs are apart; the short name has no space (2026-12-23)."
+"History_1.0.0" = "First release (2026-10-07): the English UBS Dictionary of New Testament Greek 1.0 (Louw-Nida revised), keyed by Strong's number, with every meaning's semantic domain, Louw-Nida number, gloss, definition, comment and Scripture references. Every field is tagged in TEI with its normalized value (domain codes, Louw-Nida numbers, part-of-speech codes, inflected forms, related words linked by relation, notes as footnotes)."
+MinimumVersion = "1.5.11"
+# The verse numbering of the references (a dictionary is not keyed by verse,
+# so most front ends ignore this; it tells a reader which Bible to map from).
+Versification = "NRSV"
+LCSH = "Greek language, Biblical--Dictionaries--English."
+DistributionLicense = "Creative Commons: BY-SA 4.0"
+TextSource = "https://github.com/ubsicap/ubs-open-license"
+About = """
+UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New Testament: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989. The exhaustive list of Scripture references for each meaning was created and made available by SIL (Summer Institute of Linguistics). Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (creativecommons.org/licenses/by-sa/4.0).
+
+Each entry gives the headword, part of speech and Strong's number, then each meaning: its semantic domain, Louw-Nida number (LN), gloss, definition, comment and every New Testament reference, in the Greek New Testament's verse numbering (which differs from the KJV's in two places: 3 John 1:15 is the KJV's 1:14b, and Rev 12:18 its 13:1a). Entries are keyed by Strong's number (G0025); a lettered number (G1234A) and the plain number both lead to the entry, and a number shared by several entries shows them all. Every entry also has a key of its own, SDBG and its UBS number (SDBG000001), which is how entries without a Strong's number are found. The number also works as five digits (00025), the form CrossWire's Strong's lexicons use; the entry is stored there, and its other keys are links to it, which SWORD 1.9 front ends show as link text rather than following (JSword front ends such as AndBible follow them).
+
+Built by the Bible Study Time project (study-app-data) from github.com/ubsicap/ubs-open-license. This module, our merge work included, is licensed CC BY-SA 4.0.
+"""
+
+# The pinned input, fetched from its commit URL at build time (too large to
+# commit; see swordtools/sources.py). The build checks its sha256.
+[[sources]]
+file = "UBSGreekNTDic-v1.0-en.JSON"
+fetch = true
+url = "https://raw.githubusercontent.com/ubsicap/ubs-open-license/33dcc8c671511151551804e073f1d461bc5d5b1a/dictionaries/greek/JSON/UBSGreekNTDic-v1.0-en.JSON"
+sha256 = "b4a453c74132bad1cae6c73b290d219dd874468d6be04980c17bff167adca4cd"
+
+# The dictionary's part-of-speech labels. A label missing here stops the
+# build.
+# Each label is [spelled out, code]: the text shown in <pos>, and its
+# normalized value in pos@norm: part-of-speech codes separated by spaces
+# (verb noun adj adv prep conj part intj num art name pron neg inter), each
+# with dotted features: gender (.m .f .n .c, or .mf .mn .fn for either),
+# number (.pl .du), the pronoun's kind (pron.dem .indf .int .pers .poss
+# .recp .rel .refl), a preposition's case (prep.gen, prep.gen-acc), and
+# loan.arc for an Aramaic loanword, with.inf for a verb followed by an
+# infinitive.
+[part_of_speech]
+"verb" = ["verb", "verb"]
+"verb (Aramaic loanword)" = ["verb (Aramaic loanword)", "verb loan.arc"]
+"verb (followed by an inf.)" = ["verb (followed by an infinitive)", "verb with.inf"]
+"(Aramaic loanword)" = ["Aramaic loanword", "loan.arc"]
+"noun, m." = ["masculine noun", "noun.m"]
+"noun, f." = ["feminine noun", "noun.f"]
+"noun, n." = ["neuter noun", "noun.n"]
+"noun, m./f." = ["masculine or feminine noun", "noun.mf"]
+"noun, m./n." = ["masculine or neuter noun", "noun.mn"]
+"noun (Aramaic loanword)" = ["noun (Aramaic loanword)", "noun loan.arc"]
+"noun, m. (Aramaic loanword)" = ["masculine noun (Aramaic loanword)", "noun.m loan.arc"]
+"noun, n. (Aramaic loanword)" = ["neuter noun (Aramaic loanword)", "noun.n loan.arc"]
+"noun-name, m." = ["masculine proper noun", "name.m"]
+"noun-name, f." = ["feminine proper noun", "name.f"]
+"noun-name, n." = ["neuter proper noun", "name.n"]
+"noun-name, f./n." = ["feminine or neuter proper noun", "name.fn"]
+"adjc." = ["adjective", "adj"]
+"adjc. (Aramaic loanword)" = ["adjective (Aramaic loanword)", "adj loan.arc"]
+"adjc., advb." = ["adjective, adverb", "adj adv"]
+"adjc., prep. (with gen.)" = ["adjective, preposition (with genitive)", "adj prep.gen"]
+"advb." = ["adverb", "adv"]
+"advb. (Aramaic loanword)" = ["adverb (Aramaic loanword)", "adv loan.arc"]
+"anum." = ["numeral", "num"]
+"artc." = ["article", "art"]
+"conj." = ["conjunction", "conj"]
+"conj., part." = ["conjunction, particle", "conj part"]
+"intj." = ["interjection", "intj"]
+"part." = ["particle", "part"]
+"pdem." = ["demonstrative pronoun", "pron.dem"]
+"pidf." = ["indefinite pronoun", "pron.indf"]
+"pirg." = ["interrogative pronoun", "pron.int"]
+"ppos." = ["possessive pronoun", "pron.poss"]
+"pprs." = ["personal pronoun", "pron.pers"]
+"prec." = ["reciprocal pronoun", "pron.recp"]
+"prel." = ["relative pronoun", "pron.rel"]
+"prfl." = ["reflexive pronoun", "pron.refl"]
+"prep. (with acc.)" = ["preposition (with accusative)", "prep.acc"]
+"prep. (with acc.), advb." = ["preposition (with accusative), adverb", "prep.acc adv"]
+"prep. (with dat.)" = ["preposition (with dative)", "prep.dat"]
+"prep. (with dat.), advb." = ["preposition (with dative), adverb", "prep.dat adv"]
+"prep. (with gen.)" = ["preposition (with genitive)", "prep.gen"]
+"prep. (with gen.), advb." = ["preposition (with genitive), adverb", "prep.gen adv"]
+"prep. (with gen.), conj." = ["preposition (with genitive), conjunction", "prep.gen conj"]
+"prep. (with gen. or acc.)" = ["preposition (with genitive or accusative)", "prep.gen-acc"]
+"prep. (with gen. or acc.), advb." = ["preposition (with genitive or accusative), adverb", "prep.gen-acc adv"]
+"prep. (with gen., dat. or acc.)" = ["preposition (with genitive, dative or accusative)", "prep.gen-dat-acc"]
+
+# Comments on a headword's inflected forms, each with the code written in
+# form@n (<form type="inflected" n="indecl">indeclinable</form>). A comment
+# missing here stops the build.
+[inflection_comment]
+"indeclinable" = "indecl"
+"before vowels" = "before.vowel"
+"before vowel" = "before.vowel"
+"before aspirated word" = "before.aspirate"
+
+# Links ({L:} codes) whose target isn't a headword or alternate headword:
+# the headword of the entry meant, or "" to keep the link's text without a
+# link. Every link the merge can't resolve must be listed (the build stops
+# otherwise), and every entry here must be used.
+[link_target]
+"ὄμνυμι" = "ὀμνύω"  # the same verb (G3660), under the dictionary's headword
+
+# Strong's numbers corrected: entry key -> the source's codes ("was"), the
+# codes used, and why. Checked against Strong's own headword for the number
+# (Dodson's, in this repository).
+[strong_codes]
+SDBG001525 = { was = ["G2258"], codes = ["G1510", "G2258"], why = "εἰμί: G2258 is Strong's number for the imperfect ἦν; εἰμί itself is G1510, the number most tagged Bibles use." }
+SDBG003837 = { was = ["G3918"], codes = ["G3935"], why = "παρίημι: G3918 is πάρειμι's number (the entry before it); παρίημι is G3935." }
+SDBG004053 = { was = ["G0637"], codes = ["G4150", "G0637"], why = "πλύνω: G0637 is ἀποπλύνω, the Textus Receptus reading at Luke 5:2, so it stays; πλύνω's own number G4150 (Rev 7:14; 22:14) is added." }
+SDBG004612 = { was = ["G4172"], codes = ["G4712"], why = "στάδιος (stade): G4172 is πόλις; Strong's G4712 is στάδιον/στάδιος." }
+
+# Corrections to the source text: in entry `entry`, `old` (which must occur
+# exactly once in it) becomes `new`. Each says why.
+[[fix]]
+entry = "SDBG004456"
+old = "({D:6.149)."
+new = "({D:6.149})."
+why = "σαργάνη: the domain code's closing brace is missing."
