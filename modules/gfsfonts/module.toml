@@ -1,0 +1,272 @@
+# Build configuration for the Extra Greek Fonts (GFS) extension pack.
+# Built by: python3 -m swordtools.build gfsfonts   (see the repository README)
+# An extension pack (swordtools/extension.py): no text, only fonts. The
+# carried files are pinned sources copied unaltered; a font given by URL is
+# downloaded by the front end at install.
+
+[module]
+name = "GFSFonts"
+conf_file = "gfsfonts.conf"
+driver = "RawGenBook"
+data_path = "modules/extensions/GFSFonts/"
+kind = "extension"
+
+[conf]
+Category = "Bible Study Time"
+Description = "Extra Greek Fonts (GFS)"
+About = """
+Eight fonts of the Greek Font Society for reading ancient Greek: GFS Artemisia, Bodoni, Didot Classic, Galatea, Heraklit, Olga, Philostratos and Porson.
+
+Also Doulos SIL and Charis SIL, for text in Cyrillic.
+
+SIL Open Font License 1.1. (c) Greek Font Society; SIL Global.
+"""
+ShortPromo = "Eight Greek fonts, and Doulos SIL and Charis SIL for Cyrillic"
+Version = "1.0"
+"History_1.0" = "First release."
+DistributionLicense = "Open Font License"
+TextSource = "Greek Font Society (greekfontsociety-gfs.gr); SIL Global (software.sil.org)"
+InstallSize = "computed"
+Lang = "en"
+ExtensionFormat = "1"
+ExtensionType = "Fonts"
+ProvidesFont = [
+  "GFS Artemisia;fonts/GFSArtemisia-Regular.otf",
+  "GFS Bodoni;fonts/GFSBodoni-Regular.otf",
+  "GFS Didot Classic;fonts/GFSDidotClassic-Regular.otf",
+  "GFS Galatea;fonts/GFSGalatea-Regular.otf",
+  "GFS Heraklit;fonts/GFSHeraklit-Regular.otf",
+  "GFS Olga;fonts/GFSOlga-Regular.otf",
+  "GFS Philostratos;fonts/GFSPhilostratos-Regular.otf",
+  "GFS Porson;fonts/GFSPorson-Regular.otf",
+  "Doulos SIL;fonts/DoulosSIL-Regular.ttf",
+  "Charis SIL;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/charissil/CharisSIL-Regular.ttf;sha256=346337374aa347d64ee015b26d441f1970d8631914e2f3941b00e1c4761e28c5",
+]
+ProvidesFontRole = [
+  "GFS Artemisia;grc;primary",
+  "GFS Bodoni;grc;primary",
+  "GFS Didot Classic;grc;primary",
+  "GFS Galatea;grc;primary",
+  "GFS Heraklit;grc;primary",
+  "GFS Olga;grc;primary",
+  "GFS Philostratos;grc;primary",
+  "GFS Porson;grc;primary",
+  "Doulos SIL;rus;primary",
+  "Charis SIL;rus;primary",
+]
+
+# The files the pack carries, at their paths under DataPath.
+[[carry]]
+source = "GFSArtemisia-Regular.otf"
+path = "fonts/GFSArtemisia-Regular.otf"
+
+[[carry]]
+source = "GFSBodoni-Regular.otf"
+path = "fonts/GFSBodoni-Regular.otf"
+
+[[carry]]
+source = "GFSDidotClassic-Regular.otf"
+path = "fonts/GFSDidotClassic-Regular.otf"
+
+[[carry]]
+source = "GFSGalatea-Regular.otf"
+path = "fonts/GFSGalatea-Regular.otf"
+
+[[carry]]
+source = "GFSHeraklit-Regular.otf"
+path = "fonts/GFSHeraklit-Regular.otf"
+
+[[carry]]
+source = "GFSOlga-Regular.otf"
+path = "fonts/GFSOlga-Regular.otf"
+
+[[carry]]
+source = "GFSPhilostratos-Regular.otf"
+path = "fonts/GFSPhilostratos-Regular.otf"
+
+[[carry]]
+source = "GFSPorson-Regular.otf"
+path = "fonts/GFSPorson-Regular.otf"
+
+[[carry]]
+source = "DoulosSIL-Regular.ttf"
+path = "fonts/DoulosSIL-Regular.ttf"
+
+[[carry]]
+source = "GFSArtemisia-OFL.txt"
+path = "licenses/GFSArtemisia-OFL.txt"
+
+[[carry]]
+source = "GFSBodoni-OFL.txt"
+path = "licenses/GFSBodoni-OFL.txt"
+
+[[carry]]
+source = "GFSDidotClassic-LICENSE-NOTE.txt"
+path = "licenses/GFSDidotClassic-LICENSE-NOTE.txt"
+
+[[carry]]
+source = "GFSGalatea-OFL.txt"
+path = "licenses/GFSGalatea-OFL.txt"
+
+[[carry]]
+source = "GFSHeraklit-OFL.txt"
+path = "licenses/GFSHeraklit-OFL.txt"
+
+[[carry]]
+source = "GFSOlga-OFL.txt"
+path = "licenses/GFSOlga-OFL.txt"
+
+[[carry]]
+source = "GFSPhilostratos-OFL.txt"
+path = "licenses/GFSPhilostratos-OFL.txt"
+
+[[carry]]
+source = "GFSPorson-OFL.txt"
+path = "licenses/GFSPorson-OFL.txt"
+
+[[carry]]
+source = "DoulosSIL-OFL.txt"
+path = "licenses/DoulosSIL-OFL.txt"
+
+[[carry]]
+source = "CharisSIL-OFL.txt"
+path = "licenses/CharisSIL-OFL.txt"
+
+# The pinned inputs. One with fetch = true is downloaded by the front end at
+# install; here only to check it and to count it in InstallSize.
+[[sources]]
+file = "GFSArtemisia-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "33f8e57abcd8d58864b0a7ba9607107481c4c0f57dd9cc765d9e97eba17f2412"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSBodoni-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "f71e668b653fba58ab387ae93ab2c8e2838328d4d4080e4fe84c723ce0c9467f"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSDidotClassic-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "e3b9fede273c9fc120c731cdc7b298cb58c74a1cefc39699f6855929c0479f00"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSGalatea-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "141af99eb7e567be61fd06250d9fc869646323802739db0ba738afaa40bd3a38"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSHeraklit-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "8b00df642b230f0d52880c1e501d9ddb0d961a9b3c55eb37fcb68e2741b53672"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSOlga-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "cb15410c054227138a1f731ca2f3f6a1c7274c45585735e0259c838a636106f5"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSPhilostratos-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "e8469c74917567526ad36068676755a0eef6ef6ec61f543d8ebe788f3049442a"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSPorson-Regular.otf"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "94883e6d8fbb7c5346c9ca2b5125551edeebb2c8a459afaab7ada03fb05d7d1d"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "DoulosSIL-Regular.ttf"
+url = "https://software.sil.org/doulos/"
+sha256 = "cc89b87c047bcc8dc00246398218bb6343e0f2372b153cf560c29a77f27068ef"
+check = false
+note = "the regular face from SIL's release; check the page by hand"
+
+[[sources]]
+file = "CharisSIL-Regular.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/charissil/CharisSIL-Regular.ttf"
+sha256 = "346337374aa347d64ee015b26d441f1970d8631914e2f3941b00e1c4761e28c5"
+fetch = true
+
+[[sources]]
+file = "GFSArtemisia-OFL.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "fbc563f2cf8003fd98dfbb2cd7bd18db2d729d8e5e6a9c7d035166e044282257"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSBodoni-OFL.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "d5302850667291469cf81a6722501362c597ccab45621eed159469cfdfa411f5"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSDidotClassic-LICENSE-NOTE.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "f77ac9266eafbf647952ebeaa24d4d4e4d4701e30efb37c9455c6a3739dee0f7"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSGalatea-OFL.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "47dcbd319dab4b286413703378bbfcbde9ac06c85032bf0c6d9775d05c259a6c"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSHeraklit-OFL.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "4fa5705fe0f940ccb4c9c8afe86b495527179a5eeb59737d1587b16b8cb2c6fa"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSOlga-OFL.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "beb7071877bdf3250cc3851f7efc44b59a2812abac003d28a541c93ebcc3b761"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSPhilostratos-OFL.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "1f7477dfcf6714b80b1d9f13de53cbeb2aff0d32f70422627363dc07d9e4c44e"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "GFSPorson-OFL.txt"
+url = "https://www.greekfontsociety-gfs.gr/typefaces"
+sha256 = "ec5f461f163960d799831a0b7682b59c962f282f036ec610f97a8234f5264fb1"
+check = false
+note = "the copy Bible Study Time bundled in September 2026, from the society's site or its CTAN package"
+
+[[sources]]
+file = "DoulosSIL-OFL.txt"
+url = "https://software.sil.org/doulos/"
+sha256 = "9056bde1f5d6e66c8177bf3357a8b681a1e561781ab162e0dd5ae24a401becaf"
+check = false
+note = "from SIL's release"
+
+[[sources]]
+file = "CharisSIL-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/charissil/OFL.txt"
+sha256 = "0acda775b4dedaf980821f590206a692779ee495170018ee2b9caf1c50fc136a"

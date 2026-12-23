@@ -1,0 +1,570 @@
+# Build configuration for the full Liddell-Scott-Jones.
+# Built by: python3 -m swordtools.build lsjfull   (see the repository README)
+
+[module]
+name = "LSJ"
+conf_file = "lsj.conf"
+driver = "zLD"
+data_path = "modules/lexdict/zld/lsj/lsj"
+tei = "lsj.tei.xml"
+# Not in repo/, which the app ships whole: a module of this size is offered
+# from the public repository only (publish.toml). Built only when named, into
+# .cache/draft/ (ignored by git).
+draft = true
+# Entries the source cuts in two (their first spelling; merge.py, join_split).
+split = ["γωνιόπους", "δεισιδαιμτέσσαρες", "θωρακοφόρος", "καταπλέω", "καταχράομαι", "νωθρία", "ξυνήων", "οἰνοφορεῖον", "πεντάθλιον", "πολιοῦχος", "προμαντεία", "ταριχεία", "τρεῖς", "τριζυγής", "τριπλασιεπιδιμερής", "χειρόπους", "ἀλλαχῆ", "ἐξάρθρωμα", "ἐπιδέχομαι", "ἐπιζήμιος", "ἐπιτιμάω", "ῥοδόπηχυς"]
+# Fewer, larger blocks than the usual 30 entries: a reader opens 1,200
+# instead of 3,900 to list the keys, and the file is smaller.
+entries_per_block = 100
+
+[conf]
+Description = "Liddell-Scott-Jones Greek-English Lexicon (complete)"
+Abbreviation = "LSJ"
+SourceType = "TEI"
+Encoding = "UTF-8"
+CompressType = "ZIP"
+Lang = "en"
+# The language of the headwords, which are the keys (this repository's own
+# line; other readers ignore it).
+HeadwordLang = "grc"
+# Of two editions of one work, this one is shown first.
+# TFLSJ is STEPBible's edition; "lsj" is the Bible Study Time app's own id
+# for its raw file.
+PreferredOver = ["TFLSJ", "lsj"]
+Version = "1.0"
+"History_1.0" = "First release: the complete lexicon from the Perseus Digital Library's text, keyed by Greek headword."
+MinimumVersion = "1.5.11"
+LCSH = "Greek language--Dictionaries--English."
+DistributionLicense = "Creative Commons: BY-SA 4.0"
+TextSource = "https://github.com/PerseusDL/lexica"
+About = """
+A Greek-English Lexicon, compiled by Henry George Liddell and Robert Scott, revised and augmented throughout by Sir Henry Stuart Jones with the assistance of Roderick McKenzie (Oxford: Clarendon Press, 1940).
+
+Text provided by the Perseus Digital Library, Tufts University, http://www.perseus.tufts.edu/, with funding from the National Endowment for the Humanities, under a Creative Commons Attribution-ShareAlike 4.0 licence. Original version available at https://github.com/PerseusDL/lexica. Changes: the Greek written in Unicode, headwords without vowel-length marks as keys, the encoding simplified, New Testament citations linked. This module is under the same licence.
+
+Entries are found by their Greek headword. A headword the lexicon enters more than once has (2), (3) after the later ones. The digital text lacks some of the printed lexicon's entries.
+
+Built by the Bible Study Time project (study-app-data).
+"""
+
+# New Testament words the lexicon treats under another headword: an adverb
+# under its adjective, a middle verb under its active, a later spelling
+# under the older one. One with an entry of its own here (θέλω, "v. ἐθέλω")
+# is only pointed on by it.
+[also]
+"Τρῳάς" = "Τρωϊάς"
+"αἰσχροκερδῶς" = "αἰσχροκερδής"
+"αἰσχύνομαι" = "αἰσχύνω"
+"αἴρω" = "ἀείρω"
+"αἴτιον" = "αἴτιος"
+"βίαζομαι" = "βιάζω"
+"βαλάντιον" = "βαλλάντιον"
+"βαρέως" = "βαρύς"
+"βλητέος" = "βλητέον"
+"βορρᾶς" = "Βορέας"
+"γίνομαι" = "γίγνομαι"
+"γενέσια" = "γενέσιος"
+"γεύομαι" = "γεύω"
+"γινώσκω" = "γιγνώσκω"
+"γλωσσόκομον" = "γλωσσόκομος"
+"γναφεύς" = "κναφεύς"
+"γνησίως" = "γνήσιος"
+"δένδρον" = "δένδρεον"
+"δέομαι" = "δέω (2)"
+"δίδραχμον" = "δίδραχμος"
+"δεινῶς" = "δεινός"
+"δεκάτη" = "δέκατος"
+"δεκατέσσαρες" = "δέκα"
+"δευτερόπρωτος" = "δευτερόπρωτον"
+"διαβεβαιόομαι" = "διαβεβαιόω"
+"διαγίνομαι" = "διαγίγνομαι"
+"διαγινώσκω" = "διαγιγνώσκω"
+"διαλέγομαι" = "διαλέγω"
+"διαλλάσσομαι" = "διαλλάσσω"
+"διαπονέομαι" = "διαπονέω"
+"διαπορεύομαι" = "διαπορεύω"
+"διαστέλλομαι" = "διαστέλλω"
+"διατίθεμαι" = "διατίθημι"
+"διαχειρίζομαι" = "διαχειρίζω"
+"διαχωρίζομαι" = "διαχωρίζω"
+"δικαίως" = "δίκαιος"
+"διπλοῦς" = "διπλόος"
+"διόπερ" = "διό"
+"δοκίμιον" = "δοκιμεῖον"
+"δούλη" = "δοῦλος"
+"δυσκόλως" = "δύσκολος"
+"δωδεκάφυλον" = "δωδεκάφυλος"
+"δωρέομαι" = "δωρέω"
+"δωρεάν" = "δωρεά"
+"δύνω" = "δύω"
+"δώδεκα" = "δυώδεκα"
+"εἰδωλολατρεία" = "εἰδωλολατρία"
+"εἰσκαλέομαι" = "εἰσκαλέω"
+"εἰσπορεύομαι" = "εἰσπορεύω"
+"εἴωθα" = "ἔθω"
+"εὐαγγελίζω" = "εὐαγγελίζομαι"
+"εὐαρέστως" = "εὐάρεστος"
+"εὐθέως" = "εὐθύς"
+"εὐκαίρως" = "εὔκαιρος"
+"εὐκοπώτερον" = "εὔκοπος"
+"εὐσεβῶς" = "εὐσεβής"
+"εὐσχημόνως" = "εὐσχήμων"
+"εὐτόνως" = "εὔτονος"
+"ζάω" = "ζῶ"
+"ζευκτηρία" = "ζευκτήριος"
+"ζυγός" = "ζυγόν"
+"θέλω" = "ἐθέλω"
+"θαρρέω" = "θαρσέω"
+"καθάπερ" = "καθά"
+"κακῶς" = "κακός"
+"καλῶς" = "καλός"
+"κατέναντι" = "κατεναντίον"
+"καταγινώσκω" = "καταγιγνώσκω"
+"κατανύσσομαι" = "κατανύσσω"
+"κατοπτρίζομαι" = "κατοπτρίζω"
+"κεντυρίων" = "κεντορίων"
+"κενῶς" = "κενός"
+"κεφάλαιον" = "κεφάλαιος"
+"κινάμωμον" = "κιννάμωμον"
+"κλίβανος" = "κρίβανος"
+"κλυδωνίζομαι" = "κλυδωνίζω"
+"κοιμάομαι" = "κοιμάω"
+"κομψότερον" = "κομψός"
+"κράβαττος" = "κράββατος"
+"κρείττων" = "κρείσσων"
+"λαμπρῶς" = "λαμπρός"
+"λεπτόν" = "λεπτός"
+"λιθόστρωτον" = "λιθόστρωτος"
+"λογία" = "λογεία"
+"λοιποῦ" = "λοιπός"
+"λοιπόν" = "λοιπός"
+"μάλιστα" = "μάλα"
+"μέλει" = "μέλω"
+"μήτι" = "μήτις"
+"μίγνυμι" = "μείγνυμι"
+"μακροθύμως" = "μακρόθυμος"
+"μασσάομαι" = "μασάομαι"
+"μείζων" = "μέγας"
+"μεγάλως" = "μέγας"
+"μεθόριον" = "μεθόριος"
+"μειζότερος" = "μέγας"
+"μελίσσιος" = "μελίσσειος"
+"μεσονύκτιον" = "μεσονύκτιος"
+"μετεωρίζομαι" = "μετεωρίζω"
+"μετρίως" = "μέτριος"
+"μεῖζον" = "μέγας"
+"μικρόν" = "μικρός"
+"μιμνήσκομαι" = "μιμνήσκω"
+"μοιχάομαι" = "μοιχάω"
+"μόνον" = "μόνος"
+"μᾶλλον" = "μάλα"
+"νίπτω" = "νίζω"
+"νομίμως" = "νόμιμος"
+"νοσσίον" = "νεοσσίον"
+"νοσσιά" = "νεοσσιά"
+"νουνεχῶς" = "νουνεχής"
+"νοῦς" = "νόος"
+"νυχθήμερον" = "νυχθήμερος"
+"νῶτος" = "νῶτον"
+"ξενοδοχέω" = "ξενοδοκέω"
+"ξυράω" = "ξυρέω"
+"οἰκτείρω" = "οἰκτίρω"
+"οἶδα" = "εἴδω"
+"οὐχί" = "οὐχ"
+"πανδοχεύς" = "πανδοκεύς"
+"παραγίνομαι" = "παραγίγνομαι"
+"παραλέγομαι" = "παραλέγω"
+"παραπλήσιον" = "παραπλήσιος"
+"παραπλησίως" = "παραπλήσιος"
+"πατρολῴας" = "πατραλοίας"
+"πεδινός" = "πεδιεινός"
+"πεζῇ" = "πεζός"
+"πεντηκοστή" = "πεντηκοστός"
+"περιβλέπομαι" = "περιβλέπω"
+"περικεφαλαία" = "περικεφάλαιος"
+"περιλείπω" = "περιλείπομαι"
+"περισσότερος" = "περισσός"
+"περισσῶς" = "περισσός"
+"πετεινόν" = "πετεινός"
+"πιάζω" = "πιέζω"
+"πικρῶς" = "πικρός"
+"πιπράσκω" = "πέρνημι"
+"πλατεῖα" = "πλατύς"
+"πλημμύρα" = "πλήμυρα"
+"πλησίον" = "πλησίος"
+"πλουσίως" = "πλούσιος"
+"πνευματικῶς" = "πνευματικός"
+"πολιτεύομαι" = "πολιτεύω"
+"πολυμερῶς" = "πολυμερής"
+"πολυτρόπως" = "πολύτροπος"
+"πονηρότερα" = "πονηρός"
+"πορεύομαι" = "πορεύω"
+"πορρωτέρω" = "πόρρω"
+"πορφυροῦς" = "πορφύρεος"
+"ποταπός" = "ποδαπός"
+"πραΰς" = "πρᾶος"
+"πρεσβύτερος" = "πρέσβυς"
+"πρηνής" = "πρανής"
+"προβλέπομαι" = "προβλέπω"
+"προγίνομαι" = "προγίγνομαι"
+"προγινώσκω" = "προγιγνώσκω"
+"προεπαγγέλλομαι" = "προεπαγγέλλω"
+"προθύμως" = "πρόθυμος"
+"προκαλέομαι" = "προκαλέω"
+"προπορεύομαι" = "προπορεύω"
+"προσδέομαι" = "προσδέω (2)"
+"προσφάτως" = "πρόσφατος"
+"προτίθεμαι" = "προτίθημι"
+"προχειρίζομαι" = "προχειρίζω"
+"πρωΐα" = "πρώϊος"
+"πρότερον" = "πρότερος"
+"πρῶτον" = "πρότερος"
+"πρῶτος" = "πρότερος"
+"πτέρνα" = "πτέρνη"
+"πτύρω" = "πτύρομαι"
+"πόμα" = "πῶμα"
+"πόρρω" = "πρόσω"
+"σαλπιστής" = "σαλπιγκτής"
+"σημειόομαι" = "σημειόω"
+"σιμικίνθιον" = "σημικίνθιον"
+"σκάνδαλον" = "σκάνδαλος"
+"σπλάγχνα" = "σπλάγχνον"
+"σπλαγχνίζομαι" = "σπλαγχνίζω"
+"σπουδαίως" = "σπουδαῖος"
+"σπουδαιοτέρως" = "σπουδαῖος"
+"σπουδαιότερον" = "σπουδαῖος"
+"στοιβάς" = "στιβάς"
+"στρατεύομαι" = "στρατεύω"
+"στρωννύω" = "στρώννυμι"
+"συζάω" = "συζῶ"
+"συκῆ" = "συκέα"
+"συλλυπέομαι" = "συλλυπέω"
+"συμμερίζομαι" = "συμμερίζω"
+"συμπαραγίνομαι" = "συμπαραγίγνομαι"
+"συναλίζομαι" = "συναλίζω"
+"συναναμίγνυμι" = "συναναμείγνυμι"
+"συναυξάνομαι" = "συναυξάνω"
+"συντόμως" = "σύντομος"
+"συσταυρόω" = "συσταυρόομαι"
+"σφοδρῶς" = "σφοδρός"
+"σωματικῶς" = "σωματικός"
+"σωφρόνως" = "σώφρων"
+"τάχιον" = "ταχύς"
+"τάχιστα" = "ταχύς"
+"ταμεῖον" = "ταμιεῖον"
+"ταχέως" = "ταχύς"
+"ταχύ" = "ταχύς"
+"τελείως" = "τέλειος"
+"τετραπλοῦς" = "τετραπλόος"
+"τηλαυγῶς" = "τηλαυγής"
+"τηλικοῦτος" = "τηλικόσδε"
+"τολμηρότερον" = "τολμηρός"
+"τομώτερος" = "τομός"
+"τοπάζιον" = "τόπαζος"
+"φάγω" = "φαγεῖν"
+"φανερῶς" = "φανερός"
+"φελόνης" = "φαιλόνης"
+"φιλανθρώπως" = "φιλάνθρωπος"
+"φιλονεικία" = "φιλονικία"
+"φιλοφρόνως" = "φιλόφρων"
+"φιλόνεικος" = "φιλόνικος"
+"φοβέομαι" = "φοβέω"
+"φρονίμως" = "φρόνιμος"
+"φρυάσσω" = "φρυάσσομαι"
+"φυσικῶς" = "φυσικός"
+"χάριν" = "χάρις"
+"χαλκολίβανον" = "χαλκολίβανος"
+"χαρίζομαι" = "χαρίζω"
+"χείμαρρος" = "χειμάρροος"
+"χειμάζομαι" = "χειμάζω (2)"
+"χειρόγραφον" = "χειρόγραφος"
+"χρυσοῦς" = "χρύσεος"
+"ψεύδομαι" = "ψεύδω"
+"ἀδήλως" = "ἄδηλος"
+"ἀδίκως" = "ἄδικος"
+"ἀδιαλείπτως" = "ἀδιάλειπτος"
+"ἀθέμιτος" = "ἀθέμιστος"
+"ἀκαίρως" = "ἄκαιρος"
+"ἀκαιρέομαι" = "ἀκαιρέω"
+"ἀκριβέστατος" = "ἀκριβής"
+"ἀκριβῶς" = "ἀκριβής"
+"ἀκωλύτως" = "ἀκώλυτος"
+"ἀλάβαστρον" = "ἀλάβαστρος"
+"ἀληθῶς" = "ἀληθής"
+"ἀμέμπτως" = "ἄμεμπτος"
+"ἀμφότεροι" = "ἀμφότερος"
+"ἀμύνομαι" = "ἀμύνω"
+"ἀνέχομαι" = "ἀνέχω"
+"ἀναγινώσκω" = "ἀναγιγνώσκω"
+"ἀναγκαστῶς" = "ἀναγκαστός"
+"ἀνακεφαλαιόω" = "ἀνακεφαλαιόομαι"
+"ἀνανεόω" = "ἀνανεόομαι"
+"ἀναντιρρήτως" = "ἀναντίρρητος"
+"ἀναξίως" = "ἀνάξιος"
+"ἀνατάσσομαι" = "ἀνατάσσω"
+"ἀνδρίζομαι" = "ἀνδρίζω"
+"ἀνοίγω" = "ἀνοίγνυμι"
+"ἀντέχομαι" = "ἀντέχω"
+"ἀντιδιατίθεμαι" = "ἀντιδιατίθημι"
+"ἀντιλαμβάνομαι" = "ἀντιλαμβάνω"
+"ἀντιτάσσομαι" = "ἀντιτάσσω"
+"ἀνόμως" = "ἄνομος"
+"ἀνώτερον" = "ἀνώτερος"
+"ἀξίως" = "ἄξιος"
+"ἀπέχομαι" = "ἀπέχω"
+"ἀπαλλοτριόομαι" = "ἀπαλλοτριόω"
+"ἀπερισπάστως" = "ἀπερίσπαστος"
+"ἀπογίνομαι" = "ἀπογίγνομαι"
+"ἀποκρίνομαι" = "ἀποκρίνω"
+"ἀπονίπτω" = "ἀπονίζω"
+"ἀποτάσσομαι" = "ἀποτάσσω"
+"ἀποτόμως" = "ἀπότομος"
+"ἀπροσωπολήπτως" = "ἀπροσωπόληπτος"
+"ἀργυροῦς" = "ἀργύρεος"
+"ἀρσενοκοίτης" = "ἀρρενοκοίτης"
+"ἀσμένως" = "ἄσμενος"
+"ἀσφαλῶς" = "ἀσφαλής"
+"ἀσώτως" = "ἄσωτος"
+"ἀτάκτως" = "ἄτακτος"
+"ἀφόβως" = "ἄφοβος"
+"ἁγνῶς" = "ἁγνός"
+"ἁπλοῦς" = "ἁπλόος"
+"ἄρχομαι" = "ἄρχω"
+"ἄψινθος" = "ἀψίνθιον"
+"ἅπτομαι" = "ἅπτω"
+"ἐγγύτερον" = "ἐγγύτερος"
+"ἐθνικῶς" = "ἐθνικός"
+"ἐκθαμβέομαι" = "ἐκθαμβέω"
+"ἐκκαίομαι" = "ἐκκαίω"
+"ἐκλέγομαι" = "ἐκλέγω"
+"ἐκλανθάνομαι" = "ἐκλανθάνω"
+"ἐκπορεύομαι" = "ἐκπορεύω"
+"ἐκτενέστερον" = "ἐκτενής"
+"ἐκτενῶς" = "ἐκτενής"
+"ἐλαττόω" = "ἐλασσόω"
+"ἐλαχιστότερος" = "ἐλάχιστος"
+"ἐμπίπλημι" = "ἐμπίμπλημι"
+"ἐναντίον" = "ἐναντίος"
+"ἐνδύνω" = "ἐνδύω"
+"ἐντέλλομαι" = "ἐντέλλω"
+"ἐνυπνιάζομαι" = "ἐνυπνιάζω"
+"ἐνώπιον" = "ἐνώπιος"
+"ἐξαπορέομαι" = "ἐξαπορέω"
+"ἐξολοθρεύω" = "ἐξολεθρεύω"
+"ἐξομολογέω" = "ἐξομολογέομαι"
+"ἐξώτερος" = "ἔξω"
+"ἐπάν" = "ἐπεί"
+"ἐπαγγέλλομαι" = "ἐπαγγέλλω"
+"ἐπαναπαύομαι" = "ἐπαναπαύω"
+"ἐπείπερ" = "ἐπεί"
+"ἐπειδή" = "ἐπεί"
+"ἐπειδήπερ" = "ἐπεί"
+"ἐπεκτείνομαι" = "ἐπεκτείνω"
+"ἐπενδύομαι" = "ἐπενδύω"
+"ἐπεῖδεν" = "ἐπεῖδον"
+"ἐπιγίνομαι" = "ἐπιγίγνομαι"
+"ἐπιγινώσκω" = "ἐπιγιγνώσκω"
+"ἐπιλαμβάνομαι" = "ἐπιλαμβάνω"
+"ἐπιλανθάνομαι" = "ἐπιλανθάνω"
+"ἐπιμελῶς" = "ἐπιμελής"
+"ἐπισπάομαι" = "ἐπισπάω"
+"ἐρεῶ" = "ἐρῶ"
+"ἐσχάτως" = "ἔσχατος"
+"ἐσώτερος" = "ἔσω"
+"ἑκουσίως" = "ἑκούσιος"
+"ἑλκύω" = "ἕλκω"
+"ἑτέρως" = "ἕτερος"
+"ἑτοίμως" = "ἑτοῖμος"
+"ἔνι" = "ἔνειμι"
+"ἔξεστιν" = "ἔξεστι"
+"ἔσοπτρον" = "εἴσοπτρον"
+"ἔσω" = "εἴσω"
+"ἕνεκεν" = "ἕνεκα"
+"ἡδέως" = "ἡδύς"
+"ἡδύοσμον" = "ἡδύοσμος"
+"ἡττάομαι" = "ἡσσάομαι"
+"ἥδιστα" = "ἡδύς"
+"ἱερόν" = "ἱερός"
+"ἱκετηρία" = "ἱκετήριος"
+"ἱλαστήριον" = "ἱλαστήριος"
+"ἵλεως" = "ἵλαος"
+"ὀμνύω" = "ὄμνυμι"
+"ὀπτάνομαι" = "ὀπτάζομαι"
+"ὀρθῶς" = "ὀρθός"
+"ὁμοίως" = "ὅμοιος"
+"ὁσίως" = "ὅσιος"
+"ὄλυνθος" = "ὄλονθος"
+"ὄφελον" = "ὀφείλω"
+"ὅλως" = "ὅλος"
+"ὅτου" = "ὅστις"
+"ὑπάρχοντα" = "ὑπάρχω"
+"ὑπερβαλλόντως" = "ὑπερβάλλω"
+"ὑπερεκχύνω" = "ὑπερεκχέω"
+"ὑπερεῖδον" = "ὑπεροράω"
+"ὑποκρίνομαι" = "ὑποκρίνω"
+"ὑποστρωννύω" = "ὑποστρώννυμι"
+"ὠδίν" = "ὠδίς"
+"ῥητῶς" = "ῥητός"
+"ῥύομαι" = "ἐρύω (2)"
+
+[[sources]]
+file = "grc.lsj.perseus-eng1.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng1.xml"
+sha256 = "96c89b299bd3a81ee8707bd7092e42878d172b3f301da0adfa41d8d09dfbfde9"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng2.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng2.xml"
+sha256 = "e711d36e733f6c199afb84819e86ea0f607b92cbaea4ee8a915e77ebc4662ced"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng3.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng3.xml"
+sha256 = "2853d7882df86225df5824e63b579f1ac84f72a89f2ae75961a77a443b4958fa"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng4.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng4.xml"
+sha256 = "dbe9a65694887bac4e99c41155e48926ab4b840157ce955479642925bdfc029b"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng5.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng5.xml"
+sha256 = "ea63fc316565059bc05c338f369f72b1366dc464e3b3d761e1f9ad447416eb3f"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng6.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng6.xml"
+sha256 = "ce0111eb40d9b9d720e59e0d6caaa97b3386ff72f46b195d7a238756d1348479"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng7.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng7.xml"
+sha256 = "5340dd231acf6bc79d134e57def4c459c71ed9afbcd0ef3ad4457ebcab164c17"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng8.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng8.xml"
+sha256 = "94ea07a228bb7a25f1d2cf93fe0f3fa4b72e6b17553fca069ad06ae5bb78f518"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng9.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng9.xml"
+sha256 = "7f274c8dce5f6837c55f3f3db5c8e86c84c70c42631bb07b761b196d5c0d4f86"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng10.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng10.xml"
+sha256 = "51e496289761bab5fb0c4346eded476f12266ce203a30ed2d0fb7500193a9a81"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng11.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng11.xml"
+sha256 = "aefc985475f565798afc59ead25d6afa7175dfbc2ab858ef26cc0f3742b84809"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng12.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng12.xml"
+sha256 = "6f58010f38711cdcd2812ec9baaedc6d51f2cc39adb24ae9941371c0f2cc2543"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng13.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng13.xml"
+sha256 = "983c54dbb094763cb2b92a130656fdd73454b9e85bcfbd121c578c7f4795d58c"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng14.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng14.xml"
+sha256 = "8190b1823958783f4820fa7dbeef590cb7f46a50f366473d3008778dfd260c3c"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng15.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng15.xml"
+sha256 = "a5f8cc41fe8a05ad3dc45e105e647f20cadebd46ca5250256fe79913746eedb0"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng16.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng16.xml"
+sha256 = "492ce0d174267544388f4938324a4137f21a8d7ae86e5d28dec5beaf1a496b7e"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng17.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng17.xml"
+sha256 = "4c02d9b465e684d4d83286c80049492e7c5e81250e3ed8e6b1ca1d3fb21a6dc5"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng18.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng18.xml"
+sha256 = "72f346e95bf9cb334d119103ff1cab89e39b0bb2fae1364de51428ac8655f727"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng19.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng19.xml"
+sha256 = "867386bbb250dc127d73ba105a92fd3a2115a94702ec3c1ffdea575c77bdca57"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng20.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng20.xml"
+sha256 = "b39478b6c607db3750ab71e5c4dc4ff40b688cac3d966f4afe62d5ec281e142b"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng21.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng21.xml"
+sha256 = "21e5b7e46964192e520c90a177b2dc5c7893e524afce356ccbf9054d43d03189"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng22.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng22.xml"
+sha256 = "953b6c398e460cd633be2fefc144e17399a3a9f111d3388d032023227380149b"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng23.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng23.xml"
+sha256 = "36ad46cab32dc131619a902d959893a407f1fcfc743c7e129ea9aee6fbde6597"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng24.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng24.xml"
+sha256 = "6d3d8c83110b0a3b94c97cf2f9ddf8ced87a6d740a312de2b8a21a3b224677c7"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng25.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng25.xml"
+sha256 = "5ba38f1e6f5886af6ee236028d6aee8e910aec89cb66954ae719a05a6866111d"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng26.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng26.xml"
+sha256 = "174f544c0afed660fb0aebf7457da4d78a26889b8d40922533473bdf0a6b5c9e"
+fetch = true
+
+[[sources]]
+file = "grc.lsj.perseus-eng27.xml"
+url = "https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj/grc.lsj.perseus-eng27.xml"
+sha256 = "23bea40e1fe0484c39df438112c9cf728df29f3c97d9c465f1b1aaa194840ab6"
+fetch = true

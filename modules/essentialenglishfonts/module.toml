@@ -1,0 +1,271 @@
+# Build configuration for the Essential English Fonts extension pack.
+# Built by: python3 -m swordtools.build essentialenglishfonts   (see the repository README)
+# An extension pack (swordtools/extension.py): no text, only fonts. The
+# carried files are pinned sources copied unaltered; a font given by URL is
+# downloaded by the front end at install.
+
+[module]
+name = "EssentialEnglishFonts"
+conf_file = "essentialenglishfonts.conf"
+driver = "RawGenBook"
+data_path = "modules/extensions/EssentialEnglishFonts/"
+kind = "extension"
+
+[conf]
+Category = "Bible Study Time"
+Description = "Essential English Fonts"
+About = """
+Twelve fonts for reading English: Merriweather, Roboto Serif, Noto Serif, Roboto Flex, Source Serif 4, Noto Sans, Andika, Source Sans 3, Asap, Mona Sans, Georama and IBM Plex Sans. Some also cover Cyrillic, Noto Serif Greek too.
+
+All under the SIL Open Font License 1.1, from Google Fonts.
+"""
+ShortPromo = "Twelve fonts for reading English"
+Version = "1.0"
+"History_1.0" = "First release."
+DistributionLicense = "Open Font License"
+TextSource = "Google Fonts (github.com/google/fonts)"
+InstallSize = "computed"
+Lang = "en"
+ExtensionFormat = "1"
+ExtensionType = "Fonts"
+ProvidesFont = [
+  "Merriweather;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/merriweather/Merriweather%5Bopsz%2Cwdth%2Cwght%5D.ttf;sha256=d0ed0e359e396af7ad05e73dffd11a3a4c326ea0d0283c56bd9361cb2cc86a96",
+  "Roboto Serif;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotoserif/RobotoSerif%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf;sha256=351ced75f3851806aa6d846b669361521eb1925cfc530396df9c1a1b77061ddb",
+  "Noto Serif;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notoserif/NotoSerif%5Bwdth%2Cwght%5D.ttf;sha256=4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713",
+  "Roboto Flex;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotoflex/RobotoFlex%5BGRAD%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf;sha256=9b523f7d82593df0107173849ebb8c817471a1df4b4fb2c3cbf40cfd810c8281",
+  "Source Serif 4;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourceserif4/SourceSerif4%5Bopsz%2Cwght%5D.ttf;sha256=97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+  "Noto Sans;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf;sha256=bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+  "Andika;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/andika/Andika-Regular.ttf;sha256=202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515",
+  "Source Sans 3;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf;sha256=042fe2cc0b933e328410d7acbd0aa6a1873dca5aef81875f4bc214b08825c7b9",
+  "Asap;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/asap/Asap%5Bwdth%2Cwght%5D.ttf;sha256=7bf29bcab72f7d00de600e964a3fc206620050d8448ddd976822378d0fe18028",
+  "Mona Sans;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/monasans/MonaSans%5Bwdth%2Cwght%5D.ttf;sha256=fd6e79634b5ae804a45aac7e2e3c2a325b41291fba59034f4732b0135b8475b3",
+  "Georama;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/georama/Georama%5Bwdth%2Cwght%5D.ttf;sha256=0a62419702ab557e0610a5a073a56f246d13a7db094ef97945a0aa56faf14ab1",
+  "IBM Plex Sans;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf;sha256=3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+]
+ProvidesFontAxis = [
+  "Merriweather;wght;300;900",
+  "Merriweather;wdth;87;112",
+  "Roboto Serif;wdth;50;150",
+  "Roboto Serif;wght;100;900",
+  "Noto Serif;wght;100;900",
+  "Noto Serif;wdth;62.5;100",
+  "Roboto Flex;wght;100;1000",
+  "Roboto Flex;wdth;25;151",
+  "Source Serif 4;wght;200;900",
+  "Noto Sans;wght;100;900",
+  "Noto Sans;wdth;62.5;100",
+  "Source Sans 3;wght;200;900",
+  "Asap;wght;100;900",
+  "Asap;wdth;75;125",
+  "Mona Sans;wdth;75;125",
+  "Mona Sans;wght;200;900",
+  "Georama;wdth;62.5;150",
+  "Georama;wght;100;900",
+  "IBM Plex Sans;wght;100;700",
+  "IBM Plex Sans;wdth;75;100",
+]
+ProvidesFontRole = [
+  "Merriweather;eng;primary",
+  "Merriweather;rus;primary",
+  "Roboto Serif;eng;primary",
+  "Roboto Serif;rus;primary",
+  "Noto Serif;eng;primary",
+  "Noto Serif;grc;primary",
+  "Noto Serif;rus;primary",
+  "Roboto Flex;eng;primary",
+  "Roboto Flex;rus;primary",
+  "Source Serif 4;eng;primary",
+  "Source Serif 4;rus;primary",
+  "Noto Sans;eng;auxiliary",
+  "Noto Sans;rus;primary",
+  "Andika;eng;auxiliary",
+  "Andika;rus;primary",
+  "Source Sans 3;eng;auxiliary",
+  "Asap;eng;primary",
+  "Mona Sans;eng;primary",
+  "Georama;eng;primary",
+  "IBM Plex Sans;eng;auxiliary",
+]
+
+# The files the pack carries, at their paths under DataPath.
+[[carry]]
+source = "Merriweather-OFL.txt"
+path = "licenses/Merriweather-OFL.txt"
+
+[[carry]]
+source = "RobotoSerif-OFL.txt"
+path = "licenses/RobotoSerif-OFL.txt"
+
+[[carry]]
+source = "NotoSerif-OFL.txt"
+path = "licenses/NotoSerif-OFL.txt"
+
+[[carry]]
+source = "RobotoFlex-OFL.txt"
+path = "licenses/RobotoFlex-OFL.txt"
+
+[[carry]]
+source = "SourceSerif4-OFL.txt"
+path = "licenses/SourceSerif4-OFL.txt"
+
+[[carry]]
+source = "NotoSans-OFL.txt"
+path = "licenses/NotoSans-OFL.txt"
+
+[[carry]]
+source = "Andika-OFL.txt"
+path = "licenses/Andika-OFL.txt"
+
+[[carry]]
+source = "SourceSans3-OFL.txt"
+path = "licenses/SourceSans3-OFL.txt"
+
+[[carry]]
+source = "Asap-OFL.txt"
+path = "licenses/Asap-OFL.txt"
+
+[[carry]]
+source = "MonaSans-OFL.txt"
+path = "licenses/MonaSans-OFL.txt"
+
+[[carry]]
+source = "Georama-OFL.txt"
+path = "licenses/Georama-OFL.txt"
+
+[[carry]]
+source = "IBMPlexSans-OFL.txt"
+path = "licenses/IBMPlexSans-OFL.txt"
+
+# The pinned inputs. One with fetch = true is downloaded by the front end at
+# install; here only to check it and to count it in InstallSize.
+[[sources]]
+file = "Merriweather-opsz-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/merriweather/Merriweather%5Bopsz%2Cwdth%2Cwght%5D.ttf"
+sha256 = "d0ed0e359e396af7ad05e73dffd11a3a4c326ea0d0283c56bd9361cb2cc86a96"
+fetch = true
+
+[[sources]]
+file = "RobotoSerif-GRAD-opsz-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotoserif/RobotoSerif%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf"
+sha256 = "351ced75f3851806aa6d846b669361521eb1925cfc530396df9c1a1b77061ddb"
+fetch = true
+
+[[sources]]
+file = "NotoSerif-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notoserif/NotoSerif%5Bwdth%2Cwght%5D.ttf"
+sha256 = "4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713"
+fetch = true
+
+[[sources]]
+file = "RobotoFlex-GRAD-opsz-slnt-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotoflex/RobotoFlex%5BGRAD%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf"
+sha256 = "9b523f7d82593df0107173849ebb8c817471a1df4b4fb2c3cbf40cfd810c8281"
+fetch = true
+
+[[sources]]
+file = "SourceSerif4-opsz-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourceserif4/SourceSerif4%5Bopsz%2Cwght%5D.ttf"
+sha256 = "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
+fetch = true
+
+[[sources]]
+file = "NotoSans-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf"
+sha256 = "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+fetch = true
+
+[[sources]]
+file = "Andika-Regular.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/andika/Andika-Regular.ttf"
+sha256 = "202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515"
+fetch = true
+
+[[sources]]
+file = "SourceSans3-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
+sha256 = "042fe2cc0b933e328410d7acbd0aa6a1873dca5aef81875f4bc214b08825c7b9"
+fetch = true
+
+[[sources]]
+file = "Asap-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/asap/Asap%5Bwdth%2Cwght%5D.ttf"
+sha256 = "7bf29bcab72f7d00de600e964a3fc206620050d8448ddd976822378d0fe18028"
+fetch = true
+
+[[sources]]
+file = "MonaSans-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/monasans/MonaSans%5Bwdth%2Cwght%5D.ttf"
+sha256 = "fd6e79634b5ae804a45aac7e2e3c2a325b41291fba59034f4732b0135b8475b3"
+fetch = true
+
+[[sources]]
+file = "Georama-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/georama/Georama%5Bwdth%2Cwght%5D.ttf"
+sha256 = "0a62419702ab557e0610a5a073a56f246d13a7db094ef97945a0aa56faf14ab1"
+fetch = true
+
+[[sources]]
+file = "IBMPlexSans-wdth-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf"
+sha256 = "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+fetch = true
+
+[[sources]]
+file = "Merriweather-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/merriweather/OFL.txt"
+sha256 = "715bd349bfa6116f99e351e1548321dcfa25b91df65502d22ca8d624557697d2"
+
+[[sources]]
+file = "RobotoSerif-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotoserif/OFL.txt"
+sha256 = "34dbfbb43e0b4fdeef445d77b9ac0b988e5ad7a9bbf16808c97b66c66d51f553"
+
+[[sources]]
+file = "NotoSerif-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans/OFL.txt"
+sha256 = "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+
+[[sources]]
+file = "RobotoFlex-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotoflex/OFL.txt"
+sha256 = "9cbaed04b20c853f99840efe5dc96956f6f6120ed83a0ade35f9281a2b63e5d0"
+
+[[sources]]
+file = "SourceSerif4-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourceserif4/OFL.txt"
+sha256 = "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9"
+
+[[sources]]
+file = "NotoSans-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans/OFL.txt"
+sha256 = "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+
+[[sources]]
+file = "Andika-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/andika/OFL.txt"
+sha256 = "43ee152fcd7be0c6eb3468f3012e776cb75bf88f5dec548be0aa4619bf438f9e"
+
+[[sources]]
+file = "SourceSans3-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourcesans3/OFL.txt"
+sha256 = "09746787287a289323b0ec3cff4d1a4a801331b82b7207c1e186f5d26619a392"
+
+[[sources]]
+file = "Asap-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/asap/OFL.txt"
+sha256 = "a6f4d778db0d2a87c2c6e560f71eb018b4253505b2f23c108724dea5d4d74ed0"
+
+[[sources]]
+file = "MonaSans-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/monasans/OFL.txt"
+sha256 = "9261dcb61fb5e3c587d50d7a9fdae12bc7422d8822d7ac06b8f34550479575de"
+
+[[sources]]
+file = "Georama-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/georama/OFL.txt"
+sha256 = "e913854957b9c1aca0c81b29fca565827185ddee0f5a039319e0e45e1b7b3079"
+
+[[sources]]
+file = "IBMPlexSans-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexsans/OFL.txt"
+sha256 = "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"

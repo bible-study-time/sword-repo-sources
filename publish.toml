@@ -1,0 +1,10 @@
+# Which modules each branch of the published repository offers
+# (github.com/bible-study-time/sword-repo).
+stable = ["Dodson"]
+beta = ["Dodson", "EssentialEnglishFonts", "CulmusFonts", "SBLFonts", "GFSFonts", "LSJ"]
+
+[module_files]
+Dodson = ["tests/test_dodson.py"]
+
+[private]
+files = []

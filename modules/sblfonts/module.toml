@@ -1,0 +1,89 @@
+# Build configuration for the SBL Fonts extension pack.
+# Built by: python3 -m swordtools.build sblfonts   (see the repository README)
+# An extension pack (swordtools/extension.py): no text, only fonts. The
+# carried files are pinned sources copied unaltered; a font given by URL is
+# downloaded by the front end at install.
+
+[module]
+name = "SBLFonts"
+conf_file = "sblfonts.conf"
+driver = "RawGenBook"
+data_path = "modules/extensions/SBLFonts/"
+kind = "extension"
+
+[conf]
+Category = "Bible Study Time"
+Description = "SBL Fonts"
+About = """
+The fonts of the Society of Biblical Literature: SBL Hebrew, SBL Greek and SBL BibLit, which has Latin, Greek and Hebrew together.
+
+(c) Society of Biblical Literature and Tiro Typeworks. SBL Font EULA (in this module): free for non-commercial use, redistributed unaltered.
+"""
+ShortPromo = "SBL Hebrew, SBL Greek and SBL BibLit"
+Version = "1.0"
+"History_1.0" = "First release."
+DistributionLicense = "Copyrighted; Freely distributable"
+TextSource = "Society of Biblical Literature"
+InstallSize = "computed"
+Lang = "en"
+ExtensionFormat = "1"
+ExtensionType = "Fonts"
+ProvidesFont = [
+  "SBL Hebrew;fonts/SBL_Hbrw.ttf",
+  "SBL Greek;fonts/SBL_grk.ttf",
+  "SBL BibLit;fonts/SBL_BLit.ttf",
+]
+ProvidesFontRole = [
+  "SBL Hebrew;hbo;primary",
+  "SBL Greek;grc;primary",
+  "SBL BibLit;eng;primary",
+  "SBL BibLit;grc;primary",
+  "SBL BibLit;hbo;primary",
+]
+
+# The files the pack carries, at their paths under DataPath.
+[[carry]]
+source = "SBL_Hbrw.ttf"
+path = "fonts/SBL_Hbrw.ttf"
+
+[[carry]]
+source = "SBL_grk.ttf"
+path = "fonts/SBL_grk.ttf"
+
+[[carry]]
+source = "SBL_BLit.ttf"
+path = "fonts/SBL_BLit.ttf"
+
+[[carry]]
+source = "SBL_Font_EULA.pdf"
+path = "licenses/SBL_Font_EULA.pdf"
+
+# The pinned inputs. One with fetch = true is downloaded by the front end at
+# install; here only to check it and to count it in InstallSize.
+[[sources]]
+file = "SBL_Hbrw.ttf"
+url = "https://www.sbl-site.org/resources/fonts/"
+sha256 = "98eca8ecc97af984e205c282d6a0e994af41612029e49a223e85677b71cf9e99"
+check = false
+note = "SBL's site refuses scripted downloads; check its fonts page by hand"
+
+[[sources]]
+file = "SBL_grk.ttf"
+url = "https://www.sbl-site.org/resources/fonts/"
+sha256 = "cbf8b1a87a4a311e2aa9b5b2995f83b23159fbe0ca9ca517d3fd43b5911e925a"
+check = false
+note = "SBL's site refuses scripted downloads; check its fonts page by hand"
+
+[[sources]]
+file = "SBL_BLit.ttf"
+url = "https://www.sbl-site.org/resources/fonts/"
+sha256 = "bfd1ed38833f112d9998d5631c533ef347ad0affc6b600220d50123a7816a814"
+check = false
+note = "SBL's site refuses scripted downloads; check its fonts page by hand"
+
+[[sources]]
+file = "SBL_Font_EULA.pdf"
+url = "https://www.sbl-site.org/resources/fonts/"
+sha256 = "70c6d5d0f95a97c80f348e5dc22ac647a4b591a5cf6d5021a0588563eed844ed"
+check = false
+note = "SBL's site refuses scripted downloads; check its fonts page by hand"

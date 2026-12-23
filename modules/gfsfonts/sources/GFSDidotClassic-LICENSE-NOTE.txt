@@ -1,0 +1,16 @@
+GFS Didot Classic -- licensing note (F6, verified 2026-09-03)
+
+The file bundled here (GFSDidotClassic-Regular.otf, from
+"GFSDidot_Classic.otf" inside the Greek Font Society's own CTAN package,
+https://mirrors.ctan.org/fonts/greek/gfs/gfsdidotclassic.zip) does not
+itself contain an OFL.txt in that package.
+
+CTAN's own package page classifies gfsdidotclassic's license as
+"The SIL Open Font License" (https://ctan.org/pkg/gfsdidotclassic), the
+same classification every other Greek Font Society font in this directory
+carries with an OFL.txt actually present in its own package proving it
+directly -- see e.g. GFSArtemisia-OFL.txt, GFSHeraklit-OFL.txt.
+
+The full SIL Open Font License 1.1 text (identical boilerplate to every
+other OFL font in this directory) is at https://openfontlicense.org/ and
+in any of the other *-OFL.txt files in this directory.

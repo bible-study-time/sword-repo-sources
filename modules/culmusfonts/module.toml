@@ -1,0 +1,290 @@
+# Build configuration for the Culmus Hebrew Fonts extension pack.
+# Built by: python3 -m swordtools.build culmusfonts   (see the repository README)
+# An extension pack (swordtools/extension.py): no text, only fonts. The
+# carried files are pinned sources copied unaltered; a font given by URL is
+# downloaded by the front end at install.
+
+[module]
+name = "CulmusFonts"
+conf_file = "culmusfonts.conf"
+driver = "RawGenBook"
+data_path = "modules/extensions/CulmusFonts/"
+kind = "extension"
+
+[conf]
+Category = "Bible Study Time"
+Description = "Culmus Hebrew Fonts"
+About = """
+Hebrew fonts with vowel points and cantillation marks, from the Culmus project: Taamey David, Taamey Frank, Taamey Ashkenaz, Shofar, Keter YG and Keter Aram Tsova.
+
+(c) 2010-2012 Yoram Gnat. GNU General Public License version 2, with the font exception: a document that embeds a font isn't covered by the licence because of it. The licence and the fonts' FontForge sources are in this module.
+"""
+ShortPromo = "Six Hebrew fonts with cantillation marks"
+Version = "1.0"
+"History_1.0" = "First release."
+DistributionLicense = "GPL"
+TextSource = "The Culmus project (culmus.sourceforge.io/taamim/)"
+InstallSize = "computed"
+Lang = "en"
+ExtensionFormat = "1"
+ExtensionType = "Fonts"
+ProvidesFont = [
+  "Taamey David;fonts/TaameyDavidCLM-Medium.ttf",
+  "Taamey Frank;fonts/TaameyFrankCLM-Medium.ttf",
+  "Taamey Ashkenaz;fonts/TaameyAshkenaz-Medium.ttf",
+  "Taamey Ashkenaz Bold;fonts/TaameyAshkenaz-Bold.ttf",
+  "Shofar;fonts/ShofarRegular.ttf",
+  "Keter YG;fonts/KeterYG-Medium.ttf",
+  "Keter Aram Tsova;fonts/KeterAramTsova.ttf",
+]
+ProvidesFontAxis = [
+  "Taamey David;wght;500;500",
+  "Taamey Frank;wght;500;500",
+  "Taamey Ashkenaz;wght;100;600",
+  "Taamey Ashkenaz Bold;wght;700;900",
+  "Shofar;wght;500;500",
+  "Keter YG;wght;500;500",
+  "Keter Aram Tsova;wght;600;600",
+]
+ProvidesFontRole = [
+  "Taamey David;hbo;primary",
+  "Taamey Frank;hbo;primary",
+  "Taamey Ashkenaz;hbo;primary",
+  "Shofar;hbo;primary",
+  "Keter YG;hbo;primary",
+  "Keter Aram Tsova;hbo;primary",
+]
+
+# The files the pack carries, at their paths under DataPath.
+[[carry]]
+source = "TaameyDavidCLM-Medium.ttf"
+path = "fonts/TaameyDavidCLM-Medium.ttf"
+
+[[carry]]
+source = "TaameyFrankCLM-Medium.ttf"
+path = "fonts/TaameyFrankCLM-Medium.ttf"
+
+[[carry]]
+source = "TaameyAshkenaz-Medium.ttf"
+path = "fonts/TaameyAshkenaz-Medium.ttf"
+
+[[carry]]
+source = "TaameyAshkenaz-Bold.ttf"
+path = "fonts/TaameyAshkenaz-Bold.ttf"
+
+[[carry]]
+source = "ShofarRegular.ttf"
+path = "fonts/ShofarRegular.ttf"
+
+[[carry]]
+source = "KeterYG-Medium.ttf"
+path = "fonts/KeterYG-Medium.ttf"
+
+[[carry]]
+source = "KeterAramTsova.ttf"
+path = "fonts/KeterAramTsova.ttf"
+
+[[carry]]
+source = "TaameyDavidCLM-Medium.sfd"
+path = "sources/TaameyDavidCLM-Medium.sfd"
+
+[[carry]]
+source = "TaameyFrankCLM-Medium.sfd"
+path = "sources/TaameyFrankCLM-Medium.sfd"
+
+[[carry]]
+source = "TaameyAshkenaz-Medium.sfd"
+path = "sources/TaameyAshkenaz-Medium.sfd"
+
+[[carry]]
+source = "TaameyAshkenaz-Bold.sfd"
+path = "sources/TaameyAshkenaz-Bold.sfd"
+
+[[carry]]
+source = "ShofarRegular.sfd"
+path = "sources/ShofarRegular.sfd"
+
+[[carry]]
+source = "KeterYG-Medium.sfd"
+path = "sources/KeterYG-Medium.sfd"
+
+[[carry]]
+source = "KeterAramTsova.sfd"
+path = "sources/KeterAramTsova.sfd"
+
+[[carry]]
+source = "TaameyDavidCLM-LICENSE.txt"
+path = "licenses/TaameyDavidCLM-LICENSE.txt"
+
+[[carry]]
+source = "TaameyFrankCLM-LICENSE.txt"
+path = "licenses/TaameyFrankCLM-LICENSE.txt"
+
+[[carry]]
+source = "TaameyAshkenaz-LICENSE.txt"
+path = "licenses/TaameyAshkenaz-LICENSE.txt"
+
+[[carry]]
+source = "Shofar-LICENSE.txt"
+path = "licenses/Shofar-LICENSE.txt"
+
+[[carry]]
+source = "KeterYG-LICENSE.txt"
+path = "licenses/KeterYG-LICENSE.txt"
+
+[[carry]]
+source = "KeterAramTsova-LICENSE.txt"
+path = "licenses/KeterAramTsova-LICENSE.txt"
+
+[[carry]]
+source = "GPL-2.0.txt"
+path = "licenses/GPL-2.0.txt"
+
+# The pinned inputs. One with fetch = true is downloaded by the front end at
+# install; here only to check it and to count it in InstallSize.
+[[sources]]
+file = "TaameyDavidCLM-Medium.ttf"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "2f668ae127a2bd17e9f312d8c9908daeb2298b79f84bce42711a0095bc5263b6"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyFrankCLM-Medium.ttf"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "f558d3564d385a6a512ce938705f47236e71457e8aa4ad9eaf6cebc3e17b991c"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyAshkenaz-Medium.ttf"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "ca2b1fbcde26a75683843f7e29519fe639ba4242314d48cc9b30de175517e581"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyAshkenaz-Bold.ttf"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "43547445cf0ffb38884f234f5c23d54db22d0966c3cfa7a7995ef33593eba72c"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "ShofarRegular.ttf"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "7913fdd35fa1446d836f1cb9bc119a922ff075ec2fee7fa0eb39f43a89fc17c5"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "KeterYG-Medium.ttf"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "7681f312ee020df0952495e876e3f7e58b6147fd5c57ae4e52401df44932e7df"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "KeterAramTsova.ttf"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "e16181b3a79dcf1a26c8632feed511db31e83feb6837fb0b4c7d54f32a879322"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyDavidCLM-Medium.sfd"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "33f71f55cf944745f347bca86520d327e0698e64dc0e56aa883ad39ffae1a305"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyFrankCLM-Medium.sfd"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "0679128225b0a522d8def9490444c28d6add1a897d26743e5669379fc5d95fe7"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyAshkenaz-Medium.sfd"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "496eeda17ceb230057d7e5bae503a76f94d25d40f20d53be87f6cf5ff2436e9e"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyAshkenaz-Bold.sfd"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "d8b17f72640db8600eef5f5b8e1dc07608d9712c8d010ac8c6b06b777d5574bc"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "ShofarRegular.sfd"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "edd80207e0d450a1bb7977f390939953b3b77f62ae6af42d7c60149316d7c349"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "KeterYG-Medium.sfd"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "cf8fe557e578b9b1740dfbc1464bb7b937f7d3da84b6002cf3500c7df1eccc72"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "KeterAramTsova.sfd"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "555d5d63f92080ea3477acb19f4b60cd112883ec20533f9650113a859a139ba3"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyDavidCLM-LICENSE.txt"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "67921b6ed634f749bffd14368fe7d69fcd2817e4e77093e2d1487dc231f31430"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyFrankCLM-LICENSE.txt"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "a1327387f67a042e6acc1904a7fd78cdcd22b630ab2d27e4426cc029968b4e93"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "TaameyAshkenaz-LICENSE.txt"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "1133781820d989be64af1babdfe64945962abf5a184f44b8a5a5e79cb76a5f20"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "Shofar-LICENSE.txt"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "dd799ce52762e3d08d3224bff0a4ed62ce8745838b7ec08b1b3b4f19325720ec"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "KeterYG-LICENSE.txt"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "33acc7990e981afbbd2e3419ef7ddf3565353d5d5bce0e469e53d311fcd219cc"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "KeterAramTsova-LICENSE.txt"
+url = "https://culmus.sourceforge.io/taamim/"
+sha256 = "cd31b1e4d1d815a5fa51396e665eb35342d7b6d068322af4e904038c24f76cbd"
+check = false
+note = "in the font's zip on this page; check the page by hand"
+
+[[sources]]
+file = "GPL-2.0.txt"
+url = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt"
+sha256 = "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+check = false
+note = "the licence text; it doesn't change"
