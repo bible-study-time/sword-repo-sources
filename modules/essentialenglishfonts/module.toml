@@ -15,12 +15,13 @@ kind = "extension"
 Category = "Bible Study Time"
 Description = "Essential English Fonts"
 About = """
-Twelve fonts for reading English: Merriweather, Roboto Serif, Noto Serif, Roboto Flex, Source Serif 4, Noto Sans, Andika, Source Sans 3, Asap, Mona Sans, Georama and IBM Plex Sans. Some also cover Cyrillic, Noto Serif Greek too.
+Thirteen fonts for reading English: Merriweather, Roboto Serif, Noto Serif, Roboto Flex, Source Serif 4, Noto Sans, Andika, Source Sans 3, Asap, Mona Sans, Georama, IBM Plex Sans and Alegreya. Some also cover Cyrillic, Noto Serif and Alegreya Greek too.
 
 All under the SIL Open Font License 1.1, from Google Fonts.
 """
-ShortPromo = "Twelve fonts for reading English"
-Version = "1.0"
+ShortPromo = "Thirteen fonts for reading English"
+Version = "1.1"
+"History_1.1" = "Alegreya added, for English and Greek."
 "History_1.0" = "First release."
 DistributionLicense = "Open Font License"
 TextSource = "Google Fonts (github.com/google/fonts)"
@@ -41,6 +42,7 @@ ProvidesFont = [
   "Mona Sans;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/monasans/MonaSans%5Bwdth%2Cwght%5D.ttf;sha256=fd6e79634b5ae804a45aac7e2e3c2a325b41291fba59034f4732b0135b8475b3",
   "Georama;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/georama/Georama%5Bwdth%2Cwght%5D.ttf;sha256=0a62419702ab557e0610a5a073a56f246d13a7db094ef97945a0aa56faf14ab1",
   "IBM Plex Sans;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf;sha256=3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+  "Alegreya;https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/alegreya/Alegreya%5Bwght%5D.ttf;sha256=ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
 ]
 ProvidesFontAxis = [
   "Merriweather;wght;300;900",
@@ -63,6 +65,7 @@ ProvidesFontAxis = [
   "Georama;wght;100;900",
   "IBM Plex Sans;wght;100;700",
   "IBM Plex Sans;wdth;75;100",
+  "Alegreya;wght;400;900",
 ]
 ProvidesFontRole = [
   "Merriweather;eng;primary",
@@ -85,6 +88,9 @@ ProvidesFontRole = [
   "Mona Sans;eng;primary",
   "Georama;eng;primary",
   "IBM Plex Sans;eng;auxiliary",
+  "Alegreya;eng;primary",
+  "Alegreya;grc;primary",
+  "Alegreya;rus;primary",
 ]
 
 # The files the pack carries, at their paths under DataPath.
@@ -135,6 +141,10 @@ path = "licenses/Georama-OFL.txt"
 [[carry]]
 source = "IBMPlexSans-OFL.txt"
 path = "licenses/IBMPlexSans-OFL.txt"
+
+[[carry]]
+source = "Alegreya-OFL.txt"
+path = "licenses/Alegreya-OFL.txt"
 
 # The pinned inputs. One with fetch = true is downloaded by the front end at
 # install; here only to check it and to count it in InstallSize.
@@ -211,6 +221,12 @@ sha256 = "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
 fetch = true
 
 [[sources]]
+file = "Alegreya-wght.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/alegreya/Alegreya%5Bwght%5D.ttf"
+sha256 = "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12"
+fetch = true
+
+[[sources]]
 file = "Merriweather-OFL.txt"
 url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/merriweather/OFL.txt"
 sha256 = "715bd349bfa6116f99e351e1548321dcfa25b91df65502d22ca8d624557697d2"
@@ -269,3 +285,8 @@ sha256 = "e913854957b9c1aca0c81b29fca565827185ddee0f5a039319e0e45e1b7b3079"
 file = "IBMPlexSans-OFL.txt"
 url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexsans/OFL.txt"
 sha256 = "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+
+[[sources]]
+file = "Alegreya-OFL.txt"
+url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/alegreya/OFL.txt"
+sha256 = "f6f60d5d4cf4f4b1fc4e41353c897a2f5a16e6396c0cd8fa8bdfd2f4586a9a68"

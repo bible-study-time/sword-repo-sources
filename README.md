@@ -10,11 +10,11 @@ any SWORD front end.
 swordtools/            the build tooling
   build.py             python3 -m swordtools.build [module ...] [--check]
   zld.py               SWORD zLD dictionary files (write, and read for tests)
-  ztext.py             SWORD zText Bible files (the same)
+  ztext.py             SWORD zText Bible files, and zCom commentaries (the same)
   versification.py     how many verses each chapter has, by numbering
   conf.py              .conf files
   tei.py               the TEI text a dictionary is built from
-  osis.py              the OSIS text a Bible is built from
+  osis.py              the OSIS text a Bible or a commentary is built from
   repo.py              the repository tree in repo/
   publish.py           python3 -m swordtools.publish stable|beta <clone>: one
                        branch of the public repository
@@ -154,7 +154,7 @@ second the link text.
 
 | Module | Type | Version |
 |---|---|---|
-| [EssentialEnglishFonts](modules/essentialenglishfonts/MODULE.md) | Extension pack: twelve fonts for English text | 1.0 |
+| [EssentialEnglishFonts](modules/essentialenglishfonts/MODULE.md) | Extension pack: thirteen fonts for English text | 1.1 |
 | [CulmusFonts](modules/culmusfonts/MODULE.md) | Extension pack: six Hebrew fonts with cantillation | 1.0 |
 | [SBLFonts](modules/sblfonts/MODULE.md) | Extension pack: SBL Hebrew, SBL Greek and SBL BibLit | 1.0 |
 | [GFSFonts](modules/gfsfonts/MODULE.md) | Extension pack: Greek Font Society fonts, Doulos SIL and Charis SIL | 1.0 |

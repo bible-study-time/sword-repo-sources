@@ -8,6 +8,10 @@ back into the entries of the module, the same osis2mod makes of it
 (tests/test_ztext.py compares the two). It reads only documents of this
 shape; osis2mod's handling of paragraphs, quotes and the rest isn't
 rebuilt here.
+
+A commentary's merge.py returns (osisID, text), the osisID a book's, a
+chapter's or a verse's. render_commentary writes each as an OSIS section
+about that place, one per line; the module stores what is in the section.
 """
 
 import re
@@ -30,8 +34,8 @@ def element(name, text, **attrs):
     return f"<{start}/>" if text is None else f"<{start}>{text}</{name}>"
 
 
-def render_osis(verses, name, title, lang, versification="KJV"):
-    lines = [
+def header_lines(name, title, lang, versification):
+    return [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
         'xsi:schemaLocation="http://www.bibletechnologies.net/2003/OSIS/namespace http://www.bibletechnologies.net/osisCore.2.1.1.xsd">',
@@ -39,6 +43,10 @@ def render_osis(verses, name, title, lang, versification="KJV"):
         f'<header><work osisWork="{attr(name)}"><title>{escape(title)}</title><identifier type="OSIS">Bible.{attr(name)}</identifier>'
         f"<refSystem>Bible.{versification}</refSystem></work></header>",
     ]
+
+
+def render_osis(verses, name, title, lang, versification="KJV"):
+    lines = header_lines(name, title, lang, versification)
     book = chapter = None
     for osis_id, before, text in verses:
         b, c, _ = osis_id.split(".")
@@ -107,3 +115,21 @@ def module_entries(osis_text, nt_books=()):
         else:
             before.append(line)
     return entries
+
+
+def render_commentary(entries, name, title, lang, versification="KJV"):
+    lines = [*header_lines(name, title, lang, versification), '<div type="commentary">']
+    for osis_id, text in entries:
+        if "\n" in text or text != text.strip():
+            raise ValueError(f"{osis_id}: an entry is one line, without spaces at its ends")
+        lines.append(f'<div type="section" annotateType="commentary" annotateRef="{osis_id}">{unicodedata.normalize("NFC", text)}</div>')
+    lines += ["</div>", "</osisText>", "</osis>"]
+    return "\n".join(lines) + "\n"
+
+
+SECTION_RE = re.compile(r'<div type="section" annotateType="commentary" annotateRef="([^"]+)">(.*)</div>')
+
+
+def commentary_entries(osis_text):
+    """[(key, text)] for swordtools.ztext, from render_commentary's document."""
+    return [m.groups() for m in map(SECTION_RE.fullmatch, osis_text.splitlines()) if m]

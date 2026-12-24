@@ -31,7 +31,7 @@ from pathlib import Path
 
 from swordtools.conf import render_conf
 from swordtools.extension import extension_files
-from swordtools.osis import module_entries as osis_entries, render_osis
+from swordtools.osis import commentary_entries, module_entries as osis_entries, render_commentary, render_osis
 from swordtools.repo import module_zip, mods_d_tar_gz, write_repo
 from swordtools.sources import source_path
 from swordtools.tei import module_entries, render_tei, strongs_number_keys
@@ -89,9 +89,14 @@ def is_bible(config):
     return config["module"]["driver"] == "zText"
 
 
+def is_commentary(config):
+    return config["module"]["driver"] == "zCom"
+
+
 def text_file(config):
-    """The name of the module's plain text: a Bible's OSIS, else TEI."""
-    return config["module"]["osis" if is_bible(config) else "tei"]
+    """The name of the module's plain text: a Bible's or a commentary's OSIS,
+    else TEI."""
+    return config["module"]["osis" if is_bible(config) or is_commentary(config) else "tei"]
 
 
 def module_files(config, text):
@@ -101,6 +106,9 @@ def module_files(config, text):
         v11n = conf["Versification"]
         entries = osis_entries(text, VERSIFICATIONS[v11n]["nt"])
         files = {m["data_path"] + name: data for name, data in build_ztext(entries, v11n, conf["BlockType"]).items()}
+    elif is_commentary(config):
+        data = build_ztext(commentary_entries(text), conf["Versification"], conf["BlockType"])
+        files = {m["data_path"] + name: content for name, content in data.items()}
     elif m["driver"] == "zLD":
         files = {f"{m['data_path']}.{ext}": data for ext, data in build_zld(module_entries(text), m.get("entries_per_block", ENTRIES_PER_BLOCK)).items()}
     else:
@@ -165,6 +173,9 @@ def build_module(module_dir):
     if is_bible(config):
         conf = config["conf"]
         text = render_osis(entries, config["module"]["name"], conf["Description"], conf["Lang"], conf["Versification"])
+        return config, text, module_files(config, text), stats
+    if is_commentary(config):
+        text = render_commentary(entries, config["module"]["name"], config["conf"]["Description"], config["conf"]["Lang"], config["conf"]["Versification"])
         return config, text, module_files(config, text), stats
     if {"GreekDef", "HebrewDef"} & set(config["conf"].get("Feature", [])):
         entries = strongs_number_keys(entries)
